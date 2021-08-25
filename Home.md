@@ -14,7 +14,7 @@ The following env variables are required to configure the k8s service once the A
 export NAMESPACE=arkouda
 export APP_NAME=arkouda
 export HTTP_URL=https://localhost:8443/api/v1/namespaces/$NAMESPACE/endpoints/$APP_NAME
-export HTTP_PAYLOAD=[{"op": "replace", "path": "/subsets", "value": [{"addresses": [{"ip": "%s"}]}]}]
+export HTTP_PAYLOAD=[{"op": "replace", "path": "/subsets", "value": [{"addresses": [{"ip": "%s"}],"ports": [{"port":%i,"protocol":"TCP"}]}]}]
 
 # Required HTTPS params
 export KEY_FILE=/Users/hokiegeek2/development/tls.key
