@@ -10,11 +10,17 @@ Integrating Arkouda on bare-metal or Slurm with Kubernetes applications consists
 
 The following env variables are required to configure the k8s service once the Arkouda cluster starts up.
 ```
-HTTP_URL=https://localhost:8443/api/v1/namespaces/$NAMESPACE/endpoints/$APP_NAME
-HTTP_PAYLOAD=[{"op": "replace", "path": "/subsets", "value": [{"addresses": [{"ip": "%s"}]}]}]
-NAMESPACE=arkouda
-APP_NAME=arkouda
-KEY_FILE=/Users/hokiegeek2/development/tla.key
-CERT_FILE=/Users/hokiegeek2/development/tls.crt
-CACERT_FILE=/Users/hokiegeek2/.minikube/CA.crt
+# Arkouda service and endpoint configuration
+export NAMESPACE=arkouda
+export APP_NAME=arkouda
+export HTTP_URL=https://localhost:8443/api/v1/namespaces/$NAMESPACE/endpoints/$APP_NAME
+export HTTP_PAYLOAD=[{"op": "replace", "path": "/subsets", "value": [{"addresses": [{"ip": "%s"}]}]}]
+
+# Required HTTPS params
+export KEY_FILE=/Users/hokiegeek2/development/tls.key
+export CERT_FILE=/Users/hokiegeek2/development/tls.crt
+export CACERT_FILE=/Users/hokiegeek2/.minikube/CA.crt
+
+# Set if the key has a password
+export KEY_PASSWD=password
 ```
