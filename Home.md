@@ -4,11 +4,11 @@ The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-syste
 
 ## Kubernetes Integration
 
-Integrating Arkouda on bare-metal or Slurm with Kubernetes applications consists of creating a Kubernetes Service and a corresponding Endpoint.
+Integrating Arkouda on bare-metal or Slurm with Kubernetes applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoint. For some use cases, updating the Endpoint is a required step to confirm the ip address is correct. For example, the locale 0 host--and therefore the connect host--ip address is not known until Arkouda starts up for Arkouda-on-k8s as well as Arkouda-on-slurm deployments where UDP is the comm-substrate. 
 
 ### Required Environment Variables
 
-The following env variables are required to configure the k8s service once the Arkouda cluster starts up.
+The following env variables are required to patch the k8s Endpoint once the Arkouda cluster starts up:
 ```
 # Arkouda service and endpoint configuration
 export NAMESPACE=arkouda
