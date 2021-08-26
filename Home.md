@@ -24,7 +24,3 @@ export CACERT_FILE=/Users/hokiegeek2/.minikube/CA.crt
 # Set if the key has a password
 export KEY_PASSWD=password
 ```
-
-    on Locales[0] {
-        registerWithExternalSystem();
-    }
