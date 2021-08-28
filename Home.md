@@ -30,11 +30,14 @@ export KEY_PASSWD=password
 Registering Arkouda with Kubernetes involves creating a Service and Endpoint. The required environment variables are as follows:
 
 ```
+NAMESPACE=arkouda-namespace
 EXTERNAL_SERVICE_NAME=arkouda-service-name
 EXTERNAL_SERVICE_PORT=arkouda-port
 EXTERNAL_SERVICE_TARGET_PORT=arkouda-port-by-default
+EXTERNAL_SERVICE_URL=$K8S_HOST/api/v1/namespaces/$NAMESPACE/services/$EXTERNAL_SERVICE_NAME
 ENDPOINT_NAME=arkouda-service-name
 ENDPOINT_PORT=arkouda-port
+EXTERNAL_SERVICE_URL=$K8S_HOST/api/v1/namespaces/$NAMESPACE/endpoints/$ENDPOINT_NAME
 
 # Required HTTPS params
 export KEY_FILE=path-to-key-file
