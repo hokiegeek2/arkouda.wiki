@@ -46,3 +46,34 @@ export CACERT_FILE=path-to-kubernetes-ca.pem-file
 # Set if the key has a password
 export KEY_PASSWD=password
 ```
+
+### Slurm sbatch File for Arkouda Deployments
+
+```
+#!/bin/bash
+#
+#SBATCH --job-name=arkouda-3-node
+#SBATCH --output=/tmp/arkouda.out
+#SBATCH --mem=4096
+#SBATCH --ntasks=3
+#SBATCH --uid=1000
+#SBATCH --nodes=3
+ 
+export CHPL_COMM_SUBSTRATE=udp
+export GASNET_MASTERIP=''
+export SSH_SERVERS=''
+export GASNET_SPAWNFN=S
+
+export NAMESPACE=arkouda
+export ENDPOINT_NAME=arkouda
+export ENDPOINT_PORT=5555
+export K8S_HOST=https://localhost:6443
+export EXTERNAL_SERVICE_NAME=arkouda
+export EXTERNAL_SERVICE_PORT=5555
+export EXTERNAL_SERVICE_TARGET_PORT=5555
+export KEY_FILE=tls.key
+export CERT_FILE=tls.crt
+export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem
+
+/tmp/arkouda_server -nl 3
+```
