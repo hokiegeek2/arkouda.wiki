@@ -1,4 +1,4 @@
-# Arkouda-Kubernetes Integration
+# Background
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch includes work geared towards integrating a bare-metal or slurm Arkouda cluster with service discovery environments such as Kubernetes or Consul. Specifically, Arkouda is deployed either "bare-metal" by using the GASNET S (SSH) Spawner over UDP or via Slurm. An external service endpoint is then created within Kubernetes, Consul, etc... to enable applications deployed in those environments to leverage service discovery in connecting to Arkouda.
 
