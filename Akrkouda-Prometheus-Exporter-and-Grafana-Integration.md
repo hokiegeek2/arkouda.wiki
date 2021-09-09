@@ -130,3 +130,26 @@ prometheus-kube-stack-kube-prometheus-prometheus-0       2/2     Running   4    
 
 Pulling Arkouda metrics into Grafana via Prometheus involves adding the corresponding Prometheus instance as a data source:
 
+![](https://user-images.githubusercontent.com/10785153/132756964-87a13e28-83f1-47b3-90b9-8a2a223609c5.png)
+
+The key configuration element is specifying the prometheus-server svc host:port:
+
+```
+bash-3.2$ kubectl get svc
+NAME                                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+kubernetes                                 ClusterIP   10.96.0.1        <none>        443/TCP        23d
+prom-server                                NodePort    10.107.26.143    <none>        80:32101/TCP   3h43m
+prometheus-alertmanager                    ClusterIP   10.101.149.208   <none>        80/TCP         3h46m
+prometheus-kube-state-metrics              ClusterIP   10.99.115.193    <none>        8080/TCP       3h46m
+prometheus-node-exporter                   ClusterIP   None             <none>        9100/TCP       3h46m
+prometheus-pushgateway                     ClusterIP   10.100.76.215    <none>        9091/TCP       3h46m
+prometheus-server                          ClusterIP   10.99.141.177    <none>        80/TCP         3h46m
+```
+
+In this case, the hostname is prometheus-server.default since this is deployed in the default namespace in Kubernetes and the port is 80. Accordingly, the configuration is as follows:
+
+![](https://user-images.githubusercontent.com/10785153/132757035-12250750-29ad-43ef-8de0-b3f56f95fa6a.png)
+
+A dashboard panel is created and the Prometheus queries returning the desired metrics are specified:
+
+![](https://user-images.githubusercontent.com/10785153/132758011-73abbab6-1159-46f4-8ffb-4442d5c5b20c.png)
