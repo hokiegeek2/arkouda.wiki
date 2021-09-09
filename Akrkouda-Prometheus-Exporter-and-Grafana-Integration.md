@@ -13,3 +13,49 @@ The MetricsMsg module is integration into the Arkouda server-side workflow withi
 ## Python Prometheus Client for Arkouda
 
 In the [monitoring](https://github.com/hokiegeek2/arkouda/tree/monitoring) there is a Python [monitoring](https://github.com/hokiegeek2/arkouda/blob/monitoring/arkouda/monitoring.py) module that contains a simple Arkouda Prometheus exporter. The Arkouda implementation is based upon an excellent [example](https://trstringer.com/quick-and-easy-prometheus-exporter/) developed and documented by [Thomas Stringer](https://trstringer.com/tabs/about/).
+
+### Core Logic of Arkouda Prometheus Exporter
+
+The prometheus_client [Python](https://github.com/prometheus/client_python) Prometheus client library contains the core functionality required to deliver a Prometheus exporter. 
+
+In the Arkouda monitoring module, the fetch method makes a call to MetricsMsg w/ the 'ALL' parameter, meaning that all metrics will be returned to the client and then exported to Prometheus
+
+```
+    def fetch(self):
+        results = json.loads(client.generic_msg(cmd='metrics', args='MetricType.COUNT ALL'))
+        
+        for result in results:
+            metricName = result['name']
+            metricValue = self._getMetricValue(metricName,result['value'])
+            self._updateMetric[metricName](metricValue)
+            self._updateCache(metricName,metricValue)
+```
+
+In the first version, two metrics are maintained within the ArkoudaMetrics class:
+
+```
+        self.numberOfRequests = Counter('arkouda_number_of_requests', 
+                                                    'Number of Arkouda requests')
+        self.numberOfConnections = Gauge('arkouda_number_of_connections', 
+                                                    'Number of Arkouda connections')
+```
+
+Within the main loop (1) the HTTP server that constitutes the scrape endpoint starts up and (2) the run_metrics_loop method periodically retrieves metric data from Arkouda. 
+
+```
+def main():
+    """Main entry point"""
+
+    pollingInterval = int(os.getenv("POLLING_INTERVAL_SECONDS", "5"))
+    exportPort = int(os.getenv("EXPORT_PORT", "5080"))
+
+    metrics = ArkoudaMetrics(
+        exportPort=exportPort,
+        pollingInterval=pollingInterval
+    )
+    start_http_server(exportPort)
+    metrics.run_metrics_loop()
+
+```
+
+Finally, Prometheus perioidically scrapes the latest Arkouda metrics from the ArkoudaMetrics object.
