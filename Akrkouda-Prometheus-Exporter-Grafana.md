@@ -1,0 +1,3 @@
+# Arkouda Prometheus Exporter 
+
+In the [monitoring](https://github.com/hokiegeek2/arkouda/tree/monitoring) there is a Python [monitoring](https://github.com/hokiegeek2/arkouda/blob/monitoring/arkouda/monitoring.py) module that contains a simple Arkouda Prometheus exporter. The Arkouda implementation is based upon an excellent [example](https://trstringer.com/quick-and-easy-prometheus-exporter/) developed and documented by [Thomas Stringer](https://trstringer.com/tabs/about/)
