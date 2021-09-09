@@ -90,3 +90,5 @@ The Helm install of just the Prometheus [server](https://github.com/prometheus-c
 ```
 helm install prometheus -f prometheus-values.yaml prometheus-community/prometheus
 ```
+
+## Grafana Deployment and Prometheus Integration
