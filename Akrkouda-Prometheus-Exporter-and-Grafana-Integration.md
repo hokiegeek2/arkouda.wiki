@@ -150,6 +150,10 @@ In this case, the hostname is prometheus-server.default since this is deployed i
 
 ![](https://user-images.githubusercontent.com/10785153/132757035-12250750-29ad-43ef-8de0-b3f56f95fa6a.png)
 
+The way to know for certain if the Prometheus data source is correctly configured is by defining a query. Type in the first few letters of a query in the target Prometheus instance as follows:
+
+![](https://user-images.githubusercontent.com/10785153/132758354-e5c0ebf4-3532-46f9-8e28-0a08869ea1a0.png)
+
 A dashboard panel is created and the Prometheus queries returning the desired metrics are specified:
 
 ![](https://user-images.githubusercontent.com/10785153/132758011-73abbab6-1159-46f4-8ffb-4442d5c5b20c.png)
