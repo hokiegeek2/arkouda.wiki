@@ -91,6 +91,18 @@ The Helm install of just the Prometheus [server](https://github.com/prometheus-c
 helm install prometheus -f prometheus-values.yaml prometheus-community/prometheus
 ```
 
+The following pods are deployed:
+
+```
+NAME                                                        READY   STATUS    RESTARTS   AGE
+prometheus-alertmanager-9c55db574-nkbdc                     2/2     Running   0          3h39m
+prometheus-kube-state-metrics-76f66976cb-gvhjn              1/1     Running   0          3h39m
+prometheus-node-exporter-j2htp                              0/1     Pending   0          3h39m
+prometheus-pushgateway-598d657c9-rhfh2                      1/1     Running   0          3h39m
+prometheus-server-b6ddb8f5c-wtmh8                           2/2     Running   0          3h39m
+
+```
+
 ## Grafana Deployment and Prometheus Integration
 
 ### Grafana Kubernetes Deployment 
@@ -115,4 +127,6 @@ prometheus-kube-stack-kube-prometheus-prometheus-0       2/2     Running   4    
 ```
 
 ### Prometheus-Grafana Integration
+
+Pulling Arkouda metrics into Grafana via Prometheus involves adding the corresponding Prometheus instance as a data source:
 
