@@ -18,6 +18,8 @@ In the [monitoring](https://github.com/hokiegeek2/arkouda/tree/monitoring) there
 
 The prometheus_client [Python](https://github.com/prometheus/client_python) Prometheus client library contains the core functionality required to deliver a Prometheus exporter. 
 
+### ArkoudaMetrics Prometheus exporter
+
 In the Arkouda monitoring module, the fetch method makes a call to MetricsMsg w/ the 'ALL' parameter, meaning that all metrics will be returned to the client and then exported to Prometheus
 
 ```
@@ -57,5 +59,6 @@ def main():
     metrics.run_metrics_loop()
 
 ```
+### Prometheus scrape of ArkoudaMetrics
 
 Finally, Prometheus perioidically scrapes the latest Arkouda metrics from the ArkoudaMetrics object.
