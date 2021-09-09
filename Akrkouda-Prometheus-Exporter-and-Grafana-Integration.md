@@ -62,3 +62,31 @@ def main():
 ### Prometheus scrape of ArkoudaMetrics
 
 Finally, Prometheus perioidically scrapes the latest Arkouda metrics from the ArkoudaMetrics object.
+
+# Deployment
+
+## Prometheus
+
+Prometheus can be deployed bare metal or on Kubernetes. There is a set of Prometheus [Helm charts](https://github.com/prometheus-community/helm-charts) that can be used to deploy 1..n elements of the Prometheus-Grafana stack.
+
+### Prometheus Configuration
+
+Prometheus is configured via the prometheus.yaml file. 
+
+Within the static_config section, add an entry for the ArkoudaMetrics app:
+
+```
+    scrape_configs:
+      - job_name: arkouda
+        static_configs:
+          - targets:
+            - $ARKOUDA_METRICS_HOST:$ARKOUDA_METRICS_PORT
+```
+
+### Prometheus Helm Install
+
+The Helm install of just the Prometheus [server](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus) is as follows, with a custom [values.yaml](https://github.com/prometheus-community/helm-charts/blob/main/charts/prometheus/values.yaml) file containing the above scrape_configs entry
+
+```
+helm install prometheus -f prometheus-values.yaml prometheus-community/prometheus
+```
