@@ -2,6 +2,8 @@
 
 [Arkouda Prometheus Exporter-Grafana Integration](https://github.com/hokiegeek2/arkouda/wiki/Akrkouda-Prometheus-Exporter-and-Grafana-Integration)
 
+[Arkouda-Kubernetes-Slurm Integration](https://github.com/hokiegeek2/arkouda/wiki/Arkouda-Kubernetes-Slurm-Integration)
+
 # Arkouda-Kubernetes Integration
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch includes work geared towards integrating a bare-metal or slurm Arkouda cluster with service discovery environments such as Kubernetes or Consul.
