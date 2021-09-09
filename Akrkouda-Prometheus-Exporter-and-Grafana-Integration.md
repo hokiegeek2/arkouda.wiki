@@ -92,3 +92,27 @@ helm install prometheus -f prometheus-values.yaml prometheus-community/prometheu
 ```
 
 ## Grafana Deployment and Prometheus Integration
+
+### Grafana Kubernetes Deployment 
+
+The [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) Helm chart contains the Prometheus-Grafana stack and is really easy to use. A representative deployment is as follows:
+
+```
+helm install kube-stack -n monitoring prometheus-community/kube-prometheus-stack
+```
+
+The following pods are deployed:
+
+```
+bash-3.2$ kubectl get pods -n monitoring
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alertmanager-kube-stack-kube-prometheus-alertmanager-0   2/2     Running   4          27h
+kube-stack-grafana-5c5bd67fb7-l4mrd                      2/2     Running   4          28h
+kube-stack-kube-prometheus-operator-86484bc8f9-58dv4     1/1     Running   3          28h
+kube-stack-kube-state-metrics-56c5bc7d4-s7lpg            1/1     Running   3          28h
+kube-stack-prometheus-node-exporter-rwf5k                1/1     Running   3          28h
+prometheus-kube-stack-kube-prometheus-prometheus-0       2/2     Running   4          27h 
+```
+
+### Prometheus-Grafana Integration
+
