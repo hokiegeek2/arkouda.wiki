@@ -172,6 +172,21 @@ prometheus-pushgateway-598d657c9-rhfh2                      1/1     Running   0 
 prometheus-server-b6ddb8f5c-wtmh8                           2/2     Running   0          3h39m
 
 ```
+### Arkouda Prometheus Exporter Deployment
+
+The enclosing monitoring.py file has a main method which is the entrypoint into the Arkouda Prometheus exporter, which can be deployed bare metal or on Kubernetes.
+
+### Arkouda-Prometheus Integration
+
+After starting both Prometheus and the Arkouda Prometheus Exporter, see if the expected queries are present in Prometheus:
+
+![](https://user-images.githubusercontent.com/10785153/132760980-4dddea43-edec-4e2a-9011-5ff54a10f121.png)
+
+The next step is to execute one of the queries and ensure the return result is correct. The Prometheus and Arkouda results for the arkouda_number_of_connections query match, so the Arkouda-Prometheus stack are configured correctly:
+
+![](https://user-images.githubusercontent.com/10785153/132761032-777a8464-44c1-4b29-abfa-969acfd65609.png)
+
+![](https://user-images.githubusercontent.com/10785153/132761250-0d47b767-c91a-4682-821c-dd3fdd563dec.png)
 
 ## Grafana Deployment and Prometheus Integration
 
