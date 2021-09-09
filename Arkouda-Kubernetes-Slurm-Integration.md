@@ -1,4 +1,4 @@
-# Arkouda-Kubernetes Integration
+# Integrating External Arkouda Cluster with Kubernetes
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch includes work geared towards integrating a bare-metal or slurm Arkouda cluster with service discovery environments such as Kubernetes or Consul.
 
