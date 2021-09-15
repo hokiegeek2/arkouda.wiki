@@ -247,7 +247,7 @@ A dashboard panel is created and the Prometheus queries returning the desired me
 
 ## Enabling Labels
 
-Enabling labels for Gauges and Counters involves the following configurations in the prometheus-client (example in [Python variant](https://github.com/prometheus/client_python):
+Enabling labels for Gauges and Counters involves the following configurations in the prometheus-client (example in the [Python variant](https://github.com/prometheus/client_python)):
 
 ```
 # Configuring the Gauge
