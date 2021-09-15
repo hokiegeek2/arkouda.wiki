@@ -242,3 +242,29 @@ The way to know for certain if the Prometheus data source is correctly configure
 A dashboard panel is created and the Prometheus queries returning the desired metrics are specified:
 
 ![](https://user-images.githubusercontent.com/10785153/132758011-73abbab6-1159-46f4-8ffb-4442d5c5b20c.png)
+
+# Prometheus Configuration
+
+## Enabling Labels
+
+Enabling labels for Gauges and Counters involves the following configurations in the prometheus-client (example in [Python variant](https://github.com/prometheus/client_python):
+
+```
+# Configuring the Gauge
+self.pctMemoryUsed = Gauge('arkouda_pct_memory_used_per_locale', 
+                            'Percent memory used by Arkouda on each locale',
+                            labelnames=['locale_name','locale_num'])
+
+# Initializing the Gauge
+locale_num = locale['id']
+locale_name = locale['name']
+self.pctMemoryUsed.labels(locale_name,locale_num)
+
+# Setting Gauge value for each label combo
+metric = Metric(scope=LOCALE, type_=PCT_MEMORY_USED, value=19.0, labels=[Label(name='locale_name', value='finkel'), Label(name='locale_num', value=1)])
+
+self.pctMemoryUsed.labels(locale_name=metric.labels[0].value,
+                                       locale_num=metric.labels[1].value).set(metric.value)
+```
+
+All of this example code is in the [monitoring](https://github.com/hokiegeek2/arkouda/blob/efa4f010f4120f46b426a2b09e3bb532a8a19ac8/arkouda/monitoring.py#L117) module
