@@ -41,7 +41,7 @@ The Chapel Curl logic must use HTTPS to register with Kubernetes via the Kuberne
 
 ### Required Environment Variables for Registering with Kubernetes
 
-Registering Arkouda with Kubernetes involves creating a Service and Endpoint. The required environment variables are as follows:
+Registering Arkouda with Kubernetes involves creating a Service and Endpoint. The required environment variables for the Slurm job or the bare-metal GASNET S Spawner deployment are as follows:
 
 ```
 K8S_HOST=https://localhost:8443
@@ -62,6 +62,8 @@ export KEY_PASSWD=password
 ```
 
 ### Slurm sbatch File for Arkouda Deployments
+
+An example slurm batch file with the required env variable is shown below:
 
 ```
 #!/bin/bash
