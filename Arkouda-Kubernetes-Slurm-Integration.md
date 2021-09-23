@@ -31,6 +31,7 @@ subsets:
     ports:
       - port: 5555
 ```
+
 ### Arkouda ExternalSystem Module: Leveraging Chapel Curl to Register with Kubernetes 
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown. Important note: the Arkouda server must be shut down via the arkouda client shutdown command; otherwise, the Arkouda k8s Service and Endpoints will be orphaned.
@@ -38,6 +39,22 @@ The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-syste
 ### Required Files for Registering with Kubernetes
 
 The Chapel Curl logic must use HTTPS to register with Kubernetes via the Kubernetes Rest API. Accordingly, SSL .crt and .key files signed with the Kubernetes certificate authority (CA) file must be deployed to all bare-metal/Slurm nodes along with the Kubernetes CA file. 
+
+An example of generating the required files is as follows:
+
+```
+# Generate base key file
+openssl genrsa -out tls.key 2048
+
+# User and password generated in this step
+openssl req -new -key tls.key -out tls.csr
+
+# sign with k8s CA
+sudo openssl x509 -req -in tls.csr -CA /etc/kubernetes/ssl/kube-ca.pem -CAkey /etc/kubernetes/ssl/kube-ca-key.pem -CAcreateserial -out tls.crt -days 730
+
+```
+
+With the key and crt files signed with the k8s CA authority in hand, 
 
 ### Required Environment Variables for Registering with Kubernetes
 
