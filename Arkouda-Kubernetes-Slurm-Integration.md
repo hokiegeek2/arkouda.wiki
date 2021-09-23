@@ -31,6 +31,7 @@ subsets:
     ports:
       - port: 5555
 ```
+### Arkouda ExternalSystem Module: Leveraging Chapel Curl to Register with Kubernetes 
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown.
 
