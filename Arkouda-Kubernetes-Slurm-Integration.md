@@ -4,7 +4,35 @@ The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-syste
 
 ## Kubernetes Integration
 
-Integrating Arkouda on bare-metal or Slurm with Kubernetes-hosted applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoint.  The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown.
+### Kubernetes Service for Access to External Services
+
+Integrating Arkouda on bare-metal or Slurm with Kubernetes-hosted applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoints to enable access from within Kubernetes. As described [here](https://kubernetes.io/docs/concepts/services-networking/service/#services-without-selectors), this process involves creating a Kubernetes service without a selector, or pointer to a Kubernetes deployment. Instead, the k8s Service is mapped to an Endpoints record as shown below:
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: arkouda
+spec:
+  ports:
+    - protocol: TCP
+      port: 5555
+      targetPort: 5555
+
+----------------------------------------
+
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: arkouda
+subsets:
+  - addresses:
+      - ip: 
+    ports:
+      - port: 5555
+```
+
+The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown.
 
 ### Required Files for Registering with Kubernetes
 
