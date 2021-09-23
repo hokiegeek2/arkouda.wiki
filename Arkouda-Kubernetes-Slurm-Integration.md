@@ -80,7 +80,7 @@ export KEY_PASSWD=password
 
 ### Slurm sbatch File for Arkouda Deployments
 
-An example slurm batch file with the required env variable is shown below:
+An example slurm batch file with the required env variable is shown below.
 
 ```
 #!/bin/bash
@@ -104,9 +104,9 @@ export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
 export EXTERNAL_SERVICE_NAME=arkouda
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
-export KEY_FILE=tls.key #on slurm hosts
-export CERT_FILE=tls.crt #on slurm hosts
+export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
+export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
 export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
-/tmp/arkouda_server -nl 3
+/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES
 ```
