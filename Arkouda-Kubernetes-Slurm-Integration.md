@@ -6,6 +6,10 @@ The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-syste
 
 Integrating Arkouda on bare-metal or Slurm with Kubernetes-hosted applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoint.  The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown.
 
+### Required Files for Registering with Kubernetes
+
+The Chapel Curl logic must use HTTPS to register with Kubernetes via the Kubernetes Rest API. Accordingly, SSL .crt and .key files signed with the Kubernetes certificate authority (CA) file must be deployed to all bare-metal/Slurm nodes along with the Kubernetes CA file. 
+
 ### Required Environment Variables for Registering with Kubernetes
 
 Registering Arkouda with Kubernetes involves creating a Service and Endpoint. The required environment variables are as follows:
@@ -20,9 +24,9 @@ ENDPOINT_NAME=arkouda-service-name
 ENDPOINT_PORT=arkouda-port
 
 # Required HTTPS params
-export KEY_FILE=path-to-key-file
-export CERT_FILE=path-to-crt-file
-export CACERT_FILE=path-to-kubernetes-ca.pem-file
+export KEY_FILE=path-to-key-file-on-slurm-hosts
+export CERT_FILE=path-to-crt-file-on-slurm-hosts
+export CACERT_FILE=path-to-kubernetes-ca.pem-file-on-slurm-hosts
 
 # Set if the key has a password
 export KEY_PASSWD=password
@@ -48,13 +52,13 @@ export GASNET_SPAWNFN=S
 export NAMESPACE=arkouda
 export ENDPOINT_NAME=arkouda
 export ENDPOINT_PORT=5555
-export K8S_HOST=https://localhost:6443
+export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
 export EXTERNAL_SERVICE_NAME=arkouda
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
-export KEY_FILE=tls.key
-export CERT_FILE=tls.crt
-export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem
+export KEY_FILE=tls.key #on slurm hosts
+export CERT_FILE=tls.crt #on slurm hosts
+export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
 /tmp/arkouda_server -nl 3
 ```
