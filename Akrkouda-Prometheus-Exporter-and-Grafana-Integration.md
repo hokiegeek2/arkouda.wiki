@@ -88,7 +88,7 @@ In the [monitoring](https://github.com/hokiegeek2/arkouda/tree/monitoring) there
 
 The prometheus_client [Python](https://github.com/prometheus/client_python) Prometheus client library contains the core functionality required to deliver a Prometheus exporter. 
 
-### ArkoudaMetrics Prometheus exporter
+### Arkouda Metrics Prometheus exporter
 
 In the Arkouda monitoring module, the fetch method makes a call to MetricsMsg w/ the 'ALL' parameter, meaning that all metrics will be returned to the client and then exported to Prometheus
 
@@ -175,6 +175,14 @@ prometheus-server-b6ddb8f5c-wtmh8                           2/2     Running   0 
 ### Arkouda Prometheus Exporter Deployment
 
 The enclosing monitoring.py file has a main method which is the entrypoint into the Arkouda Prometheus exporter, which can be deployed bare metal or on Kubernetes.
+
+### Arkouda Deployment
+
+The Arkouda deployment requires setting two flags: one that configured the Metrics server thread and one to enable memory tracking:
+
+```
+./arkouda_server -nl 1 --logLevel=LogLevel.DEBUG --collectMetrics --memTrack 
+```
 
 ### Arkouda-Prometheus Integration
 
