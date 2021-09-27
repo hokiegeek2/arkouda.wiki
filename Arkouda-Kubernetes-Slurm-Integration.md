@@ -50,17 +50,44 @@ An example of generating the required files is as follows:
 
 ```
 # Generate base key file
-openssl genrsa -out tls.key 2048
+openssl genrsa -out arkouda.key 2048
 
 # User and password generated in this step
-openssl req -new -key tls.key -out tls.csr
+openssl req -new -key arkouda.key -out arkouda.csr
 
 # sign with k8s CA
-sudo openssl x509 -req -in tls.csr -CA /etc/kubernetes/ssl/kube-ca.pem -CAkey /etc/kubernetes/ssl/kube-ca-key.pem -CAcreateserial -out tls.crt -days 730
+sudo openssl x509 -req -in arkouda.csr -CA /etc/kubernetes/ssl/kube-ca.pem -CAkey /etc/kubernetes/ssl/kube-ca-key.pem -CAcreateserial -out arkouda.crt -days 730
 
 ```
 
-With the key and crt files signed with the k8s CA authority in hand, 
+### Creating the Kubernetes User with arkouda.crt and arkouda.key Files
+
+```
+kubectl config set-credentials arkouda --client-certificate=arkouda.crt --client-key=arkouda.key
+```
+
+### Setting ClusterRoleBinding to Authorize read/write Access to Kubernetes Client API
+
+With the k8s secret composed of the arkouda.key and arkouda.crt in place, create the ClusterRoleBinding needed to authorize the Arkouda user read/write access to the Kubernetes Client API.
+
+```
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: arkouda-rbac
+subjects:
+- kind: User
+  name: arkouda
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole #this must be Role or ClusterRole
+  name: cluster-admin # must match the name of the Role
+  apiGroup: rbac.authorization.k8s.io
+```
+
+```
+kubectl apply -f arkouda-rbac.yaml
+```
 
 ### Required Environment Variables for Registering with Kubernetes
 
