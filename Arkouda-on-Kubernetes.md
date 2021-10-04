@@ -1,4 +1,14 @@
 
+## Building Docker Images
+
+```
+export VERSION=0.2.0
+export CHPL_VERSION=1.25.0
+
+docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base -t hokiegeek2/udp-arkouda-server-base:$VERSION .
+docker build --build-arg SSH_SERVERS='0.0.0.0' -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
+```
+
 ### Required Environment Variables for Kubernetes Endpoint Patch
 
 The following env variables are required to patch the k8s Endpoint once the Arkouda cluster starts up. 
