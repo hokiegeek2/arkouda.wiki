@@ -4,10 +4,11 @@
 ```
 export VERSION=0.2.0
 export CHPL_VERSION=1.25.0
+export ARKOUDA_VERSION='$(make version result)'
 
 docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base \
                      -t hokiegeek2/udp-arkouda-server-base:$VERSION .
-docker build --build-arg SSH_SERVERS='0.0.0.0' -f udp-dynamic-arkouda-server \
+docker build --build-arg ARKOUDA_VERSION=$ARKOUDA_VERSION -f udp-dynamic-arkouda-server \
                      -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
 
