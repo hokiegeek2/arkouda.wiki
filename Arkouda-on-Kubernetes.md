@@ -57,15 +57,17 @@ The  Helm install command is as follows:
 helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
 ```
 
-## Helm install arkouda-server Helm to deploy the arkouda_server (locale 0) and locale 1..n instances
+## Helm install arkouda-server to deploy the arkouda_server 
 
-The arkouda-server Helm deployment starts the arkouda_server process which in turns starts up Arkouda Chapel locales on the arkouda-locale containers. The  arkouda-server Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-server-chart directory.
+The arkouda-server Helm deployment starts the arkouda_server process which in turns starts up Arkouda Chapel locales within the previously-deployed arkouda-locale containers. The  arkouda-server Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-server-chart directory.
 
 The  Helm install command is as follows:
 
 ```
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
+
+
 ### Required Environment Variables for Kubernetes Endpoint Patch
 
 The following env variables are required to patch the k8s Endpoint once the Arkouda cluster starts up. 
