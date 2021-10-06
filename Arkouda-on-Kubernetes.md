@@ -66,6 +66,61 @@ The  Helm install command is as follows:
 ```
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
+# Testing Arkouda Docker Image locally
+
+The Arkouda Docker image can be tested by running locally outside the context of Kubernetes. 
+The procedure to running the Docker container and starting up the arkouda_server is a 
+relatively straightforward process involving the following steps:
+
+```
+# Start docker container with port 5555 exposed:
+docker run -it --rm -p 5555:5555 --entrypoint=bash hokiegeek2/udp-arkouda-server:0.2.0
+
+# Start ssh server (needed to spawn the Arkouda Chapel locale)
+sudo service ssh start
+
+# Create ubuntu user cert and specify corresponding key within authorized_hosts file
+ssh-keygen -t rsa -N '' -f ~/.ssh/id_rsa <<< y
+cat ~/.ssh/id_rsa.pub > ~/.ssh/authorized_keys
+
+# Startup one-node Arkouda instance
+./arkouda_server -nl 1
+Warning: Permanently added '0.0.0.0' (ECDSA) to the list of known hosts.
+
+
+**************************************************************************************************
+**************************************************************************************************
+*                                                                                                *
+*                          server listening on tcp://e80d237d726a:5555                           *
+*                                   arkouda server version =                                     *
+*                                   memory limit = 29975452876                                   *
+*                                  bytes of memory used = 42641                                  *
+*                                                                                                *
+**************************************************************************************************
+**************************************************************************************************
+
+# Test from locale machine
+>>> import arkouda as ak
+    _         _                   _       
+   / \   _ __| | _____  _   _  __| | __ _ 
+  / _ \ | '__| |/ / _ \| | | |/ _` |/ _` |
+ / ___ \| |  |   < (_) | |_| | (_| | (_| |
+/_/   \_\_|  |_|\_\___/ \__,_|\__,_|\__,_|
+                                          
+
+Client Version: v2021.08.20+151.g9a55747.dirty
+>>> ak.connect()
+connected to arkouda server tcp://*:5555
+>>> ak.get_config()
+{'arkoudaVersion': 'v2021.08.20+151.g9a55747.dirty', 'ZMQVersion': '4.3.2', 'HDF5Version': '1.10.5', 
+'serverHostname': 'ec0ee910eb63', 'ServerPort': 5555, 'MetricsServerPort': 5556, 'numLocales': 1, 'numPUs': 4, 
+'maxTaskPar': 4, 'physicalMemory': 33306058752, 'distributionType': 'BlockDom(1,int(64),false,unmanaged DefaultDist)', 
+'LocaleConfigs': [{'id': 0, 'name': 'ec0ee910eb63', 'numPUs': 4, 'maxTaskPar': 4, 'physicalMemory': 33306058752}], 
+'authenticate': False, 'logLevel': 'INFO', 'byteorder': 'little', 'connectHostname': 'ec0ee910eb63', 
+'connectHostIp': '172.17.0.2'}
+>>> 
+```
+
 
 
 ### Required Environment Variables for Kubernetes Endpoint Patch
