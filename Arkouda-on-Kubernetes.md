@@ -1,13 +1,13 @@
-# Arkouda on Kubernetes
+# Summary
 
 The Kubernetes deployment of Arkouda involves the following:
 
-1. Packaging the Arkouda Python client withing a whl or tar.gz file
-2. Building the Arkouda Docker image
-3. Executing the arkouda-locale Helm install to deploy the locale containers
-4. Executing the arkouda-server Helm install to deploy the arkouda_server (locale 0) and locale 1..n instances
+1. Packaging the Arkouda Python client within a tar.gz file
+2. Building the Arkouda Docker images
+3. Helm install the arkouda-locale to deploy the locale containers
+4. Helm install arkouda-server Helm to deploy the arkouda_server (locale 0) and locale 1..n instances
 
-## Building the Arkouda Python client distribution
+## Packaging the Arkouda Python client within a tar.gz file
 
 Within the Arkouda project root directory, execute the following command, which builds a tar.gz Arkouda client distribution:
 
@@ -46,6 +46,19 @@ docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base \
 docker build --build-arg ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+149.gc064829.dirty \
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
+
+## Helm install the arkouda-locale to deploy the locale containers
+
+The arkouda-locale Helm install deploys the Arkouda containers that host the Chapel locales when the arkouda_server process is started. The  arkouda-locale Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-locale-chart directory.
+
+The  Helm install command is as follows:
+
+```
+helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
+```
+
+## Helm install arkouda-server Helm to deploy the arkouda_server (locale 0) and locale 1..n instances
+
 
 ### Required Environment Variables for Kubernetes Endpoint Patch
 
