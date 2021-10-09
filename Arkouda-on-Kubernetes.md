@@ -65,7 +65,7 @@ kubectl config set-credentials arkouda --client-certificate=arkouda.crt --client
 kubectl apply -f $ARKOUDA_HOME/credentials/arkouda-rbac.yaml
 
 # Create the Kubernetes API secret
-kubectl create secret tls arkouda  --cert=arkouda.crt --key=arkouda.key -n arkouda
+kubectl create secret tls arkouda-server  --cert=arkouda.crt --key=arkouda.key -n arkouda
 
 # Create and mount SSH cert as the ubuntu user
 $ ssh-keygen
