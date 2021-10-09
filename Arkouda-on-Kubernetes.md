@@ -47,6 +47,53 @@ docker build --build-arg ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+149.gc064829.dirt
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
 
+## Prepare Kubernetes cluster for Arkouda deployment
+
+### Create and configure arkouda user for Kubernetes API access
+
+```
+# Create cert
+openssl genrsa -out arkouda.key 2048
+openssl req -new -key arkouda.key -out arkouda.csr
+
+# Sign with Kubernetes CA
+sudo openssl x509 -req -in arkouda.csr -CA /etc/kubernetes/ssl/kube-ca.pem \
+-CAkey /etc/kubernetes/ssl/kube-ca-key.pem -CAcreateserial -out arkouda.crt -days 730
+
+# Create the arkouda user with the generated credentials
+kubectl config set-credentials arkouda --client-certificate=arkouda.crt --client-key=arkouda.key
+kubectl apply -f $ARKOUDA_HOME/credentials/arkouda-rbac.yaml
+
+# Create the Kubernetes API secret
+kubectl create secret tls arkouda  --cert=arkouda.crt --key=arkouda.key -n arkouda
+
+# Create and mount SSH cert as the ubuntu user
+$ ssh-keygen
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/ubuntu/.ssh/id_rsa.
+Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub.
+The key fingerprint is:
+SHA256:WlMCThVDnCzqz5n/dCDVHW0h4grCt/nJbBwHpOSEQ78 ubuntu@ace
+The key's randomart image is:
++---[RSA 2048]----+
+|    ..+B=+ . ..o.|
+|    .=*.*.......o|
+|     +oB..o.. .. |
+|    . o =+o      |
+|   .   ESo..     |
+|    .  o=o+.     |
+|     o.o B. .    |
+|      = .. .     |
+|       ....      |
++----[SHA256]-----+
+
+# Mount the SSH key pair as the arkouda-ssh secret
+kubectl create secret generic arkouda-ssh --from-file=~/.ssh/id_rsa --from-file=~/.ssh/id_rsa.pub -n arkouda
+```
+
 ## Helm install the arkouda-locale to deploy the locale containers
 
 The arkouda-locale Helm install deploys the Arkouda containers that host the Chapel locales when the arkouda_server process is started. The  arkouda-locale Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-locale-chart directory.
