@@ -68,6 +68,7 @@ kubectl apply -f $ARKOUDA_HOME/credentials/arkouda-rbac.yaml
 kubectl create secret tls arkouda-server  --cert=arkouda.crt --key=arkouda.key -n arkouda
 
 # Create and mount SSH cert as the ubuntu user
+$ sudo su ubuntu
 $ ssh-keygen
 Generating public/private rsa key pair.
 Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): 
