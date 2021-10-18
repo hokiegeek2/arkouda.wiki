@@ -109,12 +109,12 @@ helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
 
 The arkouda-server Helm deployment starts the arkouda_server process which in turns starts up Arkouda Chapel locales within the previously-deployed arkouda-locale containers. The  arkouda-server Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-server-chart directory.
 
-The  Helm install command is as follows:
+The Helm install command is as follows:
 
 ```
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
-# Testing Arkouda Docker Image locally
+## Testing Arkouda Docker Image locally
 
 The Arkouda Docker image can be tested by running locally outside the context of Kubernetes. 
 The procedure to running the Docker container and starting up the arkouda_server is a 
@@ -168,8 +168,6 @@ connected to arkouda server tcp://*:5555
 'connectHostIp': '172.17.0.2'}
 >>> 
 ```
-
-
 
 ### Required Environment Variables for Kubernetes Endpoint Patch
 
