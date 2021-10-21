@@ -2,26 +2,26 @@
 
 The Kubernetes deployment of Arkouda involves the following:
 
-1. Packaging the Arkouda Python client within a tar.gz file
+1. Packaging the Arkouda application stack within a tar.gz file
 2. Building the Arkouda Docker images
 3. Helm install the arkouda-locale to deploy the locale containers
 4. Helm install arkouda-server Helm to deploy the arkouda_server
 
-## Packaging the Arkouda Python client within a tar.gz file
+## Packaging the Arkouda application stack within a tar.gz file
 
-Within the Arkouda project root directory, execute the following command, which builds a tar.gz Arkouda client distribution:
+To ensure the Arkouda version is correct, the Docker build process utilizes a tar file of the client as well as server code. Within the Arkouda project root directory, execute the following command, which builds a tar.gz Arkouda distribution:
 
 ```
 python3 -m build
 ```
-With the tar.gz file built, execute the following command to determine the name of the folder within the tar file containing the Python distribution:
+With the tar.gz file built, execute the following command to determine the name of the folder within the tar file containing the Arkouda application distribution:
 
 ```
 tar --exclude="*/*" -tf dist/arkouda*
 arkouda-2021.8.20+151.g9a55747/
 ```
 
-With the name of the Python distribution folder in hand, set the ARKOUDA_DIST_FOLDER env variable:
+With the name of the Arkouda distribution folder in hand, set the ARKOUDA_DIST_FOLDER env variable:
 
 ```
 export ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+151.g9a55747
