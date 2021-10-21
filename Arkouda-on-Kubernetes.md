@@ -40,10 +40,11 @@ There are two Arkouda Docker images: udp-arkouda-server-base and the udp-arkouda
 ```
 export VERSION=0.2.0
 export CHPL_VERSION=1.25.0
+export ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+149.gc064829.dirty
 
 docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base \
                   -t hokiegeek2/udp-arkouda-server-base:$VERSION .
-docker build --build-arg ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+149.gc064829.dirty \
+docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER \
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
 
