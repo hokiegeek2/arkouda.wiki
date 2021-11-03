@@ -190,12 +190,14 @@ The Helm install command is as follows:
 ```
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
-## Testing Arkouda Docker Image locally
 
-The Arkouda Docker image can be tested by running locally outside the context of Kubernetes. 
-The procedure to running the Docker container and starting up the arkouda_server is a 
-relatively straightforward process involving the following steps:
+Upon deployment the Arkouda-on-Kubernetes instance registers with Kubernetes to enable service discovery by Python clients deployed within Kubernetes.
 
+## Testing Multilocale Arkouda Docker locally
+
+The udp-dynamic-arkouda-server Docker image can be tested outside the context of Kubernetes by 
+running locally. The procedure to running the Docker container and starting up the arkouda_server 
+is a relatively straightforward process involving the following steps:
 ```
 # Start docker container with port 5555 exposed:
 docker run -it --rm -p 5555:5555 --entrypoint=bash hokiegeek2/udp-arkouda-server:0.2.0
@@ -243,23 +245,4 @@ connected to arkouda server tcp://*:5555
 'authenticate': False, 'logLevel': 'INFO', 'byteorder': 'little', 'connectHostname': 'ec0ee910eb63', 
 'connectHostIp': '172.17.0.2'}
 >>> 
-```
-
-### Required Environment Variables for Kubernetes Endpoint Patch
-
-The following env variables are required to patch the k8s Endpoint once the Arkouda cluster starts up. 
-```
-# Arkouda service and endpoint configuration
-export NAMESPACE=arkouda
-export APP_NAME=arkouda
-export HTTP_URL=https://localhost:8443/api/v1/namespaces/$NAMESPACE/endpoints/$APP_NAME
-export HTTP_PAYLOAD=[{"op": "replace", "path": "/subsets", "value": [{"addresses": [{"ip": "%s"}],"ports": [{"port":%i,"protocol":"TCP"}]}]}]
-
-# Required HTTPS params
-export KEY_FILE=path-to-key-file
-export CERT_FILE=path-to-crt-file
-export CACERT_FILE=path-to-kubernetes-ca.pem-file
-
-# Set if the key has a password
-export KEY_PASSWD=password
 ```
