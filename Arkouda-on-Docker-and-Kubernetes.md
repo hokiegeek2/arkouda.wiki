@@ -123,9 +123,27 @@ docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER \
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
 
-## Prepare Kubernetes cluster for Arkouda deployment
+## Kubernetes Deployments
 
-### Create and configure arkouda user for Kubernetes API access
+All Kubernetes deployments are executed as [Helm charts](https://helm.sh/) and all charts are within folders accessible directly from the $ARKOUDA_HOME directory
+
+### Single-Locale Arkouda Server
+
+```
+helm install -n arkouda arkouda arkouda-server-chart/
+```
+
+### Multilocale Arkouda Server
+
+The multilocale Arkouda server deployment involves two Helm charts: arkouda-locale and arkouda-server and features a mechanism by which the cluster is registered with Kubernetes as a service. 
+
+#### Prepare Kubernetes Cluster for Arkouda Deployment 
+
+Since the multilocale Arkouda deployment (1) involves registration with Kubernetes and (2) uses the ssh CHPL_COMM_SUBSTRATE, there are two steps to preparing a Kubernetes cluster for hosting Arkouda-on-k8s.
+
+##### Create and Configure arkouda User for Kubernetes API Access
+
+A Kubernetes user with Kubernetes client API read/write access is required for Arkouda to register with k8s upon startup. 
 
 ```
 # Create cert
@@ -142,8 +160,14 @@ kubectl apply -f $ARKOUDA_HOME/credentials/arkouda-rbac.yaml
 
 # Create the Kubernetes API secret
 kubectl create secret tls arkouda-server  --cert=arkouda.crt --key=arkouda.key -n arkouda
+```
 
-# Create and mount SSH cert as the ubuntu user
+#### Create an SSH Key Pair and Corresponding Secret
+
+An SSH key pair deployed within Kubernetes as a secret is required for all Arkouda locales to startup via the GASNET [udp](https://chapel-lang.org/docs/platforms/udp.html) with the S (SSH) spawner.
+
+```
+# Create and SSH cert for the ubuntu user
 $ sudo su ubuntu
 $ ssh-keygen
 Generating public/private rsa key pair.
@@ -171,7 +195,11 @@ The key's randomart image is:
 kubectl create secret generic arkouda-ssh --from-file=~/.ssh/id_rsa --from-file=~/.ssh/id_rsa.pub -n arkouda
 ```
 
-## Helm install the arkouda-locale to deploy the locale containers
+### Helm Install: Two Charts
+
+As mentioned above, there are two Arkouda Helm deployments: arkouda-locale and arkouda-server. The arkouda-locale Helm install must be executed and completed prior to the arkouda-server deployment.
+
+#### Helm install the arkouda-locale to deploy the locale containers
 
 The arkouda-locale Helm install deploys the Arkouda containers that host the Chapel locales when the arkouda_server process is started. The  arkouda-locale Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-locale-chart directory.
 
@@ -181,7 +209,7 @@ The  Helm install command is as follows:
 helm install -n arkouda arkouda-locale multilocale-dynamic-arkouda-locale-chart/
 ```
 
-## Helm install arkouda-server to deploy the arkouda_server 
+#### Helm install arkouda-server to deploy the arkouda_server 
 
 The arkouda-server Helm deployment starts the arkouda_server process which in turns starts up Arkouda Chapel locales within the previously-deployed arkouda-locale containers. The  arkouda-server Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-server-chart directory.
 
@@ -191,7 +219,7 @@ The Helm install command is as follows:
 helm install -n arkouda arkouda-server multilocale-dynamic-arkouda-server-chart/
 ```
 
-Upon deployment the Arkouda-on-Kubernetes instance registers with Kubernetes to enable service discovery by Python clients deployed within Kubernetes.
+Upon deployment of arkouda-server, the Arkouda-on-Kubernetes instance registers with Kubernetes to enable service discovery by Python clients deployed within Kubernetes.
 
 ## Testing Multilocale Arkouda Docker locally
 
