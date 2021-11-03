@@ -33,9 +33,84 @@ Finally, move the .tar.gz file to the Arkouda project root folder as follows:
 mv dist/arkouda-2021.8.20+149.gc064829.dirty.tar.gz arkouda.tar.gz
 ```
 
-## Building the Arkouda Docker images
+## Building and Running the Arkouda Docker Images
 
-There are two Arkouda Docker images: udp-arkouda-server-base and the udp-arkouda-server. The udp-arkouda-server-base image contains the desired Chapel version and corresponding dependencies while the udp-arkouda-server image adds the Arkouda build suitable for deployment on Kubernetes.
+### Single Locale Arkouda on Kubernetes
+
+#### Arkouda Server Docker Image
+
+For single locale Arkouda instance operating within one Docker container, the Arkouda server image is built off of [chapel/chapel-gasnet-smp](https://hub.docker.com/r/chapel/chapel-gasnet-smp). The build command is as follows:
+
+```
+export ARKOUDA_DIST_FOLDER=<result of tar -tf arkouda.tar.gz>
+export VERSION=<desired version number>
+
+docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER -f arkouda-server-docker -t hokiegeek2/arkouda-server:$VERSION .
+```
+
+The arkouda-server Docker image is run locally as follows:
+
+```
+export VERSION=<desired version number>
+docker run -it --rm -p 5555:5555 hokiegeek2/arkouda-server:$VERSION
+```
+
+#### Arkouda Client Docker Image
+
+The arkouda-client docker contains solely the Arkouda Python client installed via pip and presents an ipython notebook on startup. The arkouda-client Docker images is built as follows:
+
+```
+export ARKOUDA_DIST_FOLDER=<result of tar -tf arkouda.tar.gz>
+export VERSION=<desired version number>
+
+docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER -f arkouda-client-docker -t hokiegeek2/arkouda-client:$VERSION .
+```
+
+The arkouda-client is run locally as follows:
+
+```
+export VERSION=<desired version number>
+docker run -it --rm --network=host hokiegeek2/arkouda-client:$VERSION
+
+Python 3.7.7 (default, Jun  9 2020, 18:08:39) 
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.29.0 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: import arkouda as ak
+In [2]: ak.connect()
+connected to arkouda server tcp://*:5555
+```
+
+### Full Stack Docker 
+
+The arkouda-full-stack Cocker image contains both the Arkouda Python client and Chapel server. Upon startup, a one-locale Arkouda server instance is launched and an ipython interface is presented.
+
+The full stack Arkouda docker image is built as follows:
+
+```
+export ARKOUDA_DIST_FOLDER=<result of tar -tf arkouda.tar.gz>
+export VERSION=<desired version number>
+
+docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER -f arkouda-full-stack -t hokiegeek2/arkouda-full-stack:$VERSION .
+```
+
+The full stack Arkouda image is run locally as follows:
+
+```
+docker run -it hokiegeek2/arkouda-full-stack
+Python 3.9.2 (default, Feb 28 2021, 17:03:44) 
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.29.0 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: import arkouda as ak
+
+In [2]: ak.connect()
+connected to arkouda server tcp://*:5555
+```
+
+### Distributed, Multilocale Arkouda on Kubernetes
+
+For multilocale Arkouda distributed across 1..n hosts, there are two Arkouda Docker images: udp-arkouda-server-base and the udp-arkouda-server. The udp-arkouda-server-base image contains the desired Chapel version and corresponding dependencies while the udp-arkouda-server image adds the Arkouda build suitable for deployment on Kubernetes.
 
 ```
 export VERSION=0.2.0
