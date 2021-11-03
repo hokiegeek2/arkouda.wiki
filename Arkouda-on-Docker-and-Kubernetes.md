@@ -143,7 +143,7 @@ Since the multilocale Arkouda deployment (1) involves registration with Kubernet
 
 ##### Create and Configure arkouda User for Kubernetes API Access
 
-A Kubernetes user with Kubernetes client API read/write access is required for Arkouda to register with k8s upon startup. 
+A Kubernetes user with Kubernetes client API read/write access is required for Arkouda to register with k8s upon startup which involves (1) creating an SSL crt/key pair and loading it as a secret into kubernetes (2) creating an arkouda user with the created crt/key pair as credentials and finally (3) assigning an RBAC with Kubernetes client API read/write privileges to the arkouda user. _Note: the crt/key pair secret must be installed to the namespace Arkouda is to be deployed as secrets are namespace-scoped_.
 
 ```
 # Create cert
@@ -164,7 +164,7 @@ kubectl create secret tls arkouda-server  --cert=arkouda.crt --key=arkouda.key -
 
 #### Create an SSH Key Pair and Corresponding Secret
 
-An SSH key pair deployed within Kubernetes as a secret is required for all Arkouda locales to startup via the GASNET [udp](https://chapel-lang.org/docs/platforms/udp.html) with the S (SSH) spawner.
+An SSH key pair deployed within Kubernetes as a secret is required for all Arkouda locales to startup via the GASNET [udp](https://chapel-lang.org/docs/platforms/udp.html) with the S (SSH) spawner. _Note: the ssh key secret must be installed to the namespace Arkouda is to be deployed as secrets are namespace-scoped_.
 
 ```
 # Create and SSH cert for the ubuntu user
