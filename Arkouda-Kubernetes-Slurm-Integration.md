@@ -44,7 +44,7 @@ The ExternalSystem [ServiceType](https://github.com/hokiegeek2/arkouda/blob/f9bd
 
 #### Registering Arkouda with Kubernetes
 
-The [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure encapsulates the Curl-based logic that registers Arkouda as a Kubernetes service, thereby enabling service discovery by applications such as Jupyterhub deployed on Kubernetes.  There are two possible types of services: ServiceType.INTERNAL and ServiceType.EXTERNAL.
+The [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L299) procedure encapsulates the Curl-based logic that registers Arkouda as a Kubernetes service, thereby enabling service discovery by applications such as Jupyterhub deployed on Kubernetes.  There are two possible types of services: ServiceType.INTERNAL and ServiceType.EXTERNAL.
 
 If the ExternalSystem ServiceType is set to ServiceType.INTERNAL, this means that Arkouda is deployed _within_ Kubernetes as a Kubernetes app via the [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) [arkouda-locale](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-locale-chart) and [arkouda-server](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-server-chart) Helm charts. Accordingly, the Kubernetes service is mapped to a Kubernetes app via the JSON submitted by the registerWithKubernetes procedure:
 
