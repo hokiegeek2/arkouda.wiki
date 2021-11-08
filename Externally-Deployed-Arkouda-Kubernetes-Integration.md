@@ -120,7 +120,7 @@ roleRef:
 kubectl apply -f arkouda-rbac.yaml
 ```
 
-### Required Environment Variables for Registering with Kubernetes
+### Env Variables for Registering with Kubernetes
 
 Registering bare-metal or Slurm Arkouda with Kubernetes involves creating a Service and Endpoints. The required environment variables for the Slurm job or the bare-metal GASNET S Spawner deployment are as follows:
 
