@@ -6,7 +6,7 @@ The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-syste
 
 ### Kubernetes Service for Access to External Services
 
-Integrating Arkouda on bare-metal or Slurm with Kubernetes-hosted applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoints to enable access from within Kubernetes. As described [here](https://kubernetes.io/docs/concepts/services-networking/service/#services-without-selectors), this process involves creating a Kubernetes service without a selector, or pointer to a Kubernetes deployment. Instead, the k8s Service is mapped to an Endpoints record as shown below:
+Integrating Arkouda deployed on bare-metal or on Slurm with Kubernetes-hosted applications such as jupyterlab consists of creating a Kubernetes Service and a corresponding Endpoints to enable access from within Kubernetes. As described [here](https://kubernetes.io/docs/concepts/services-networking/service/#services-without-selectors), this process involves creating a Kubernetes service without a selector, or pointer to a Kubernetes deployment. Instead, the k8s Service is mapped to an Endpoints record as shown below:
 
 ```
 apiVersion: v1
@@ -32,11 +32,42 @@ subsets:
       - port: 5555
 ```
 
-### Arkouda ExternalSystem Module: Leveraging Chapel Curl to Register with Kubernetes 
+### Arkouda ExternalSystem Module: Leveraging Chapel Curl to Integrate Arkouda with Kubernetes 
 
-The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch has the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register as well as deregister Arkouda with Kubernetes. Specifically, the [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure creates a Kubernetes Service and Endpoint that enable service discovery of external services such as Arkouda-on-slurm from within Kubernetes. Conversely, the [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service and Endpoint upon Arkouda server shutdown. Important note: the Arkouda server must be shut down via the arkouda client shutdown command; otherwise, the Arkouda k8s Service and Endpoints will be orphaned.
+The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) and [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branches have the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register Arkouda with, and deregister Arkouda from, Kubernetes.
 
-Building Arkouda with Curl enabled requires the libcurl4-openssl-dev lib on Ubuntu. Note: not sure what is required for CentOS.
+#### Configuring Registration Logic: SystemType and ServiceType Enums
+
+The ExternalSystem [SystemType](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L40) enum is used to indicate the external system Arkouda is to be registered with. If the SystemType.KUBERNETES is specified, Arkouda is registered with Kubernetes.
+
+The ExternalSystem [ServiceType](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L53) enum specifies whether Arkouda is registering with Kubernetes as an app deployed within Kubernetes (ServiceType.INTERNAL) or externally via a bare-metal or Slurm deployment (ServiceType.EXTERNAL).
+
+#### Registering Arkouda with Kubernetes
+
+The [registerWithKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L311) procedure encapsulates the Curl-based logic that registers Arkouda as a Kubernetes service, thereby enabling service discovery by applications such as Jupyterhub deployed on Kubernetes.  There are two possible types of services: ServiceType.INTERNAL and ServiceType.EXTERNAL.
+
+If the ExternalSystem ServiceType is set to ServiceType.INTERNAL, this means that Arkouda is deployed _within_ Kubernetes as a Kubernetes app via the [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) [arkouda-locale](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-locale-chart) and [arkouda-server](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-server-chart) Helm charts. Accordingly, the Kubernetes service is mapped to a Kubernetes app via the JSON submitted by the registerWithKubernetes procedure:
+
+```
+{"apiVersion": "v1","kind": "Service","metadata": {"name": "arkouda"},"spec": {"ports": [{"port": 5555,"protocol": "TCP","targetPort": 5555}],"selector": {"app":"arkouda-server"}}}
+```
+
+If the ExternalSystem ServiceType is set to ServiceType.EXTERNAL, Arkouda is being deployed externally bare-metal or via Slurm. Accordingly, Kubernetes Service and Endpoints are each deployed with the registerWithKubernetes procedure to point the k8s service to the host and port of the externally-deployed Arkouda instance:
+
+```
+{"apiVersion": "v1","kind": "Service","metadata": {"name": "arkouda"},"spec": {"ports": [{"port": 5555,"protocol": "TCP","targetPort": 5555}]}}
+
+kind": "Endpoints","apiVersion": "v1", "metadata": {"name": "arkouda"}, "subsets": [{"addresses": [{"ip": "192.168.1.24"}],"ports": [{"port": 5555, "protocol": "TCP"}]}]}
+```
+
+Registering an Arkouda deployment on bare-metal or Slurm--in other words, via a mechanism other than Kubernetes--with Kubernetes as a k8s service involves setting ServiceType to EXTERNAL. 
+
+#### Deregistering Arkouda from Kubernetes
+The [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service (both ServiceType.INTERNAL and ServiceType.EXTERNAL) and Endpoint (only ServiceType.EXTERNAL) upon Arkouda server shutdown. 
+
+Important note: the Arkouda server must be shut down via the arkouda client shutdown command because Arkouda shutdown by Kubernetes, Slurm, or bare-metal results in a SIGTERM signal being sent to the Arkouda Chapel process, for which there is no handling logic within Chapel; otherwise, the Arkouda k8s Service and, if applicable, Endpoints will be orphaned.
+
+### Building Arkouda with Curl enabled requires the libcurl4-openssl-dev lib on Ubuntu. Note: not sure what is required for CentOS.
 
 ```
 sudo apt-get install libcurl4-openssl-dev
@@ -141,5 +172,14 @@ export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
 export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
 export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
-/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES
+/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES --ExternalSystem.serviceType=ServiceType.EXTERNAL
 ```
+
+As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
+
+# Troubleshooting External System Registration Error Codes
+
+There are distinctive error codes returned by the Curl commands executed in the ExternalSystem module. 
+
+* 7--a return code of 7 indicates the K8S_HOST env variable does not point to a valid Kubernetes client API URL
+* 22--indicates the service with the name matching EXTERNAL_SERVICE_NAME already exists
