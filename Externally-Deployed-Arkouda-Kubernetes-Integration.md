@@ -1,6 +1,6 @@
-# Integrating External Arkouda Cluster with Kubernetes
+# Integrating Externally-Deployed Arkouda with Kubernetes
 
-The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) branch includes work geared towards integrating a bare-metal or slurm Arkouda cluster with service discovery environments such as Kubernetes or Consul.
+The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) and [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branches include work geared towards integrating a bare-metal or Slurm Arkouda deployments with service discovery frameworks such as Kubernetes, Consul, Istio, Eureka, etc... The external-system branch is for Arkouda instances deployed on bare-metal or Slurm whereas the k8s-enterprise branch is for Arkouda instances deployed on Kubernetes.
 
 ## Kubernetes Integration
 
@@ -60,12 +60,10 @@ If the ExternalSystem ServiceType is set to ServiceType.EXTERNAL, Arkouda is bei
 kind": "Endpoints","apiVersion": "v1", "metadata": {"name": "arkouda"}, "subsets": [{"addresses": [{"ip": "192.168.1.24"}],"ports": [{"port": 5555, "protocol": "TCP"}]}]}
 ```
 
-Registering an Arkouda deployment on bare-metal or Slurm--in other words, via a mechanism other than Kubernetes--with Kubernetes as a k8s service involves setting ServiceType to EXTERNAL. 
-
 #### Deregistering Arkouda from Kubernetes
 The [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb060c6897db3edb905475f1d25fcea34c9304/src/ExternalSystem.chpl#L383) procedure deletes the Kubernetes Service (both ServiceType.INTERNAL and ServiceType.EXTERNAL) and Endpoint (only ServiceType.EXTERNAL) upon Arkouda server shutdown. 
 
-Important note: the Arkouda server must be shut down via the arkouda client shutdown command because Arkouda shutdown by Kubernetes, Slurm, or bare-metal results in a SIGTERM signal being sent to the Arkouda Chapel process, for which there is no handling logic within Chapel; otherwise, the Arkouda k8s Service and, if applicable, Endpoints will be orphaned.
+Important note: the Arkouda server must be shut down via the arkouda client shutdown command because Arkouda shutdown by Kubernetes, Slurm, or bare-metal results in a SIGTERM signal being sent to the Arkouda Chapel process, for which there is no handling logic within Chapel; otherwise, the Arkouda k8s Service and, if applicable Endpoints, will be orphaned.
 
 ### Building Arkouda with ExternalSystem Support
 
@@ -75,9 +73,9 @@ Since the ExternalSystem delegates registration logic to Curl, building Arkouda 
 sudo apt-get install libcurl4-openssl-dev
 ```
 
-### Required Files for Registering with Kubernetes
+### Required Files for Registering/Deregistering with Kubernetes
 
-The Chapel Curl logic must use HTTPS to register with Kubernetes via the Kubernetes Rest API. Accordingly, SSL .crt and .key files signed with the Kubernetes certificate authority (CA) file must be deployed to all bare-metal/Slurm nodes along with the Kubernetes CA file. 
+The Chapel Curl logic must use HTTPS to register/deregister with Kubernetes via the Kubernetes Rest API. Accordingly, SSL .crt and .key files signed with the Kubernetes certificate authority (CA) file must be deployed to all bare-metal/Slurm nodes along with the Kubernetes CA file. 
 
 An example of generating the required files is as follows:
 
@@ -124,7 +122,7 @@ kubectl apply -f arkouda-rbac.yaml
 
 ### Required Environment Variables for Registering with Kubernetes
 
-Registering Arkouda with Kubernetes involves creating a Service and Endpoint. The required environment variables for the Slurm job or the bare-metal GASNET S Spawner deployment are as follows:
+Registering bare-metal or Slurm Arkouda with Kubernetes involves creating a Service and Endpoints. The required environment variables for the Slurm job or the bare-metal GASNET S Spawner deployment are as follows:
 
 ```
 K8S_HOST=https://localhost:8443
@@ -174,9 +172,8 @@ export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
 export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
 export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
-/opt/arkouda/arkouda_server -nl 3 \
---arkouda_server.externalSystem=SystemType.KUBERNETES \
---ExternalSystem.serviceType=ServiceType.EXTERNAL
+/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES \
+                                  --ExternalSystem.serviceType=ServiceType.EXTERNAL
 ```
 
 As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
@@ -187,3 +184,4 @@ There are distinctive error codes returned by the Curl commands executed in the 
 
 * 7--a return code of 7 indicates the K8S_HOST env variable does not point to a valid Kubernetes client API URL
 * 22--indicates the service with the name matching EXTERNAL_SERVICE_NAME already exists
+* 36--indicates a problem with the ssl crt or key file
