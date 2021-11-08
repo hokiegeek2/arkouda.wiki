@@ -162,10 +162,10 @@ export SSH_SERVERS=''
 export GASNET_SPAWNFN=S
 
 export NAMESPACE=arkouda
-export ENDPOINT_NAME=arkouda
+export ENDPOINT_NAME=arkouda # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
 export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
-export EXTERNAL_SERVICE_NAME=arkouda
+export EXTERNAL_SERVICE_NAME=arkouda # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
 export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
