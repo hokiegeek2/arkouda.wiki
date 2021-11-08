@@ -67,7 +67,9 @@ The [deregisterFromKubernetes](https://github.com/hokiegeek2/arkouda/blob/59bb06
 
 Important note: the Arkouda server must be shut down via the arkouda client shutdown command because Arkouda shutdown by Kubernetes, Slurm, or bare-metal results in a SIGTERM signal being sent to the Arkouda Chapel process, for which there is no handling logic within Chapel; otherwise, the Arkouda k8s Service and, if applicable, Endpoints will be orphaned.
 
-### Building Arkouda with Curl enabled requires the libcurl4-openssl-dev lib on Ubuntu. Note: not sure what is required for CentOS.
+### Building Arkouda with ExternalSystem Support
+
+Since the ExternalSystem delegates registration logic to Curl, building Arkouda with ExternalSystem requires the libcurl4-openssl-dev lib to be installed. For Debian Linux distros, the install command is as follows: 
 
 ```
 sudo apt-get install libcurl4-openssl-dev
