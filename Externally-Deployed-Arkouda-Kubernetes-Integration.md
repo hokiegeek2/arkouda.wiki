@@ -1,4 +1,4 @@
-# Integrating Externally-Deployed Arkouda with Kubernetes
+# Background
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) and [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branches include work geared towards integrating a bare-metal or Slurm Arkouda deployments with service discovery frameworks such as Kubernetes, Consul, Istio, Eureka, etc... The external-system branch is for Arkouda instances deployed on bare-metal or Slurm whereas the k8s-enterprise branch is for Arkouda instances deployed on Kubernetes.
 
