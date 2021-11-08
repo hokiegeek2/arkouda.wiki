@@ -27,7 +27,7 @@ metadata:
   name: arkouda
 subsets:
   - addresses:
-      - ip: 
+      - ip: <ip address of Arkouda bare-metal or Slurm master process>
     ports:
       - port: 5555
 ```
@@ -174,7 +174,9 @@ export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
 export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
 export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
-/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES --ExternalSystem.serviceType=ServiceType.EXTERNAL
+/opt/arkouda/arkouda_server -nl 3 \
+--arkouda_server.externalSystem=SystemType.KUBERNETES \
+--ExternalSystem.serviceType=ServiceType.EXTERNAL
 ```
 
 As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
