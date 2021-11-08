@@ -32,7 +32,7 @@ subsets:
       - port: 5555
 ```
 
-### Arkouda ExternalSystem Module: Leveraging Chapel Curl to Integrate Arkouda with Kubernetes 
+### Arkouda ExternalSystem Module: Integrating Arkouda with Kubernetes 
 
 The [external-systems](https://github.com/hokiegeek2/arkouda/tree/external-systems) and [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branches have the [ExternalSystem](https://github.com/hokiegeek2/arkouda/blob/external-systems/src/ExternalSystem.chpl) module that contains procedures that register Arkouda with, and deregister Arkouda from, Kubernetes.
 
