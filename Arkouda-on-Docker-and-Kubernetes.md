@@ -7,6 +7,15 @@ The Kubernetes deployment of Arkouda involves the following:
 3. Helm install the arkouda-locale to deploy the locale containers
 4. Helm install arkouda-server Helm to deploy the arkouda_server
 
+## Checking Out Arkouda-on-Kubernetes
+
+The Kubernetes deployment of containerized Arkouda is within the [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branch. The first steps are to clone hokiegeek2/arkouda and checkout the k8s-enterprise branch:
+
+```
+git clone https://github.com/hokiegeek2/arkouda.git
+git checkout k8s-enterprise
+```
+
 ## Packaging the Arkouda application stack within a tar.gz file
 
 To ensure the Arkouda version is correct, the Docker build process utilizes a tar file of the client as well as server code. Within the Arkouda project root directory, execute the following command, which builds a tar.gz Arkouda distribution:
