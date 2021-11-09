@@ -7,6 +7,10 @@ The Kubernetes deployment of Arkouda involves the following:
 3. Helm install the arkouda-locale to deploy the locale containers
 4. Helm install arkouda-server Helm to deploy the arkouda_server
 
+## System Requirements
+
+A system with at least 4 CPU cores and 16GB of RAM is required to build the docker images.
+
 ## Checking Out Arkouda-on-Kubernetes
 
 The Kubernetes deployment of containerized Arkouda is within the [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branch. The first steps are to clone hokiegeek2/arkouda and checkout the k8s-enterprise branch:
