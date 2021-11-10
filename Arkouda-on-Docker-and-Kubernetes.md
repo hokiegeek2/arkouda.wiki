@@ -30,7 +30,7 @@ python3 -m build
 With the tar.gz file built, execute the following command to determine the name of the folder within the tar file containing the Arkouda application distribution:
 
 ```
-tar --exclude="*/*" -tf dist/arkouda*
+tar --exclude="*/*" -tf dist/arkouda*.gz
 arkouda-2021.8.20+151.g9a55747/
 ```
 
@@ -40,7 +40,7 @@ With the name of the Arkouda distribution folder in hand, set the ARKOUDA_DIST_F
 export ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+151.g9a55747
 ```
 
-Finally, move the .tar.gz file to the Arkouda project root folder as follows:
+Finally, move the .tar.gz file to the Arkouda project root folder as follows (tar.gz filename will likely be different):
 
 ```
 mv dist/arkouda-2021.8.20+149.gc064829.dirty.tar.gz arkouda.tar.gz
