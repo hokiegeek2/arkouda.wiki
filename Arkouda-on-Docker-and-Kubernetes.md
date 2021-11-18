@@ -214,7 +214,7 @@ As mentioned above, there are two Arkouda Helm deployments: arkouda-locale and a
 
 #### Customize values.yaml in Both Charts
 
-There following values need to specified in the values.yaml file for both arkouda-locale and arkoudap-server:
+There following values need to specified in the values.yaml file for both arkouda-locale and arkouda-server:
 
 ```
 ######################## Pod Settings ########################
@@ -260,7 +260,6 @@ Kubernetes control plane is running at https://127.0.0.1:6443
 CoreDNS is running at https://127.0.0.1:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
-
 ```
 
 #### Helm install the arkouda-locale to deploy the locale containers
