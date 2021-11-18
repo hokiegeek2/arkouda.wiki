@@ -212,6 +212,57 @@ kubectl create secret generic arkouda-ssh --from-file=~/.ssh/id_rsa --from-file=
 
 As mentioned above, there are two Arkouda Helm deployments: arkouda-locale and arkouda-server. The arkouda-locale Helm install must be executed and completed prior to the arkouda-server deployment.
 
+#### Customize values.yaml in Both Charts
+
+There following values need to specified in the values.yaml file for both arkouda-locale and arkoudap-server:
+
+```
+######################## Pod Settings ########################
+
+releaseVersion: 0.2.9
+imagePullPolicy: IfNotPresent
+
+################ Arkouda Server Configuration ################
+
+server:
+  port: 5555
+  numLocales: 2
+  authenticate: false
+  verbose: false
+  memTrack: true
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2048Mi
+    requests:
+      cpu: 2000m
+      memory: 2048Mi
+  threadsPerLocale: 4
+
+external:
+  persistence:
+    enabled: true
+    path: /opt/locale
+    hostPath: /mnt/data/arkouda/
+  certFile: /etc/ssl/arkouda/tls.crt
+  keyFile: /etc/ssl/arkouda/tls.key
+  k8sHost:
+  namespace: arkouda
+  externalServiceName: arkouda
+  externalServicePort: 5555
+```
+
+There are default values that deliver a three-node Arkouda-on-k8s with the exception of k8sHost, the value of which is retrieved as follows:
+
+```
+$ kubectl cluster-info
+Kubernetes control plane is running at https://127.0.0.1:6443
+CoreDNS is running at https://127.0.0.1:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+```
+
 #### Helm install the arkouda-locale to deploy the locale containers
 
 The arkouda-locale Helm install deploys the Arkouda containers that host the Chapel locales when the arkouda_server process is started. The  arkouda-locale Helm chart is located within the $ARKOUDA_HOME/multilocale-dynamic-arkouda-locale-chart directory.
