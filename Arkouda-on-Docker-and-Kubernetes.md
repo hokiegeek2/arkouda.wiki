@@ -307,7 +307,19 @@ Upon deployment of arkouda-server, the Arkouda-on-Kubernetes instance registers 
 
 ### Undeploying Multi-locale Arkouda on Kubernetes
 
-Just as the order of deploying arkouda-locale and arkouda-server is critically important, so is the undeployment order. _Specifically, the arkouda-server deployment must be deleted first_; the reason for this is the arkouda-server container deregisters Arkouda from Kubernetes, which has to happen prior to the Arkouda cluster going down.
+Just as the order of deploying arkouda-locale and arkouda-server is critically important, so is the undeployment order. Specifically, the _arkouda-server deployment must be deleted first_; the reason for this is the arkouda-server container deregisters Arkouda from Kubernetes, which has to happen prior to the Arkouda cluster going down.
+
+### Arkouda-on-Kubernetes Persistence
+
+Persistence must be enabled in both the arkodua-locale and arkouda-server Helm deployments to enable saving of array data across all locales. The configuration from each values.yaml file is as follows:
+
+![](https://user-images.githubusercontent.com/10785153/146238408-a9c62471-c464-4fb4-b1b7-9aaf353f596d.png)
+
+An example write-read sequence is as follows:
+
+![](https://user-images.githubusercontent.com/10785153/146238008-68d11793-36e1-4c01-ab1e-6a4043a2507c.png)
+
+![](https://user-images.githubusercontent.com/10785153/146238742-cc6b9e0e-d454-4544-a533-3eb79f77b3cf.png)
 
 ## Testing Multilocale Arkouda Docker locally
 
