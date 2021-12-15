@@ -218,7 +218,7 @@ There are several values that need to specified in both the arkouda-locale and a
 
 1. releaseVersion--the udp-dynamic-server docker image version
 2. resources--the cpu core and memory resources for the arkouda-locale container
-3. persistence--if true, 
+3. persistence--if true, the path and hostPath parameters must be set
 4. path--path within container arkouda files are written to
 5. hostPath--path on host node or distributed file system that maps to container path
 6. certFile--path to the ssl cert file used to connect to the Kubernetes API for Arklouda register/deregister
