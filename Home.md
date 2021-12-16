@@ -12,3 +12,6 @@ Many data science workflows encompass extract, transform, load (ETL), explorator
 
 [Slurm-Bare-Metal-Arkouda-Kubernetes-Integration](https://github.com/hokiegeek2/arkouda/wiki/Slurm-Bare-Metal-Arkouda-Kubernetes-Integration) describes the integration of Arkouda-on-Slurm as well as Arkouda-on-bare-metal with Kubernetes via registration/deregistration of Arkouda with Kubernetes.
 
+## Arkouda Metrics and Monitoring
+
+
