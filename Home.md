@@ -14,4 +14,4 @@ Many data science workflows encompass extract, transform, load (ETL), explorator
 
 ## Arkouda Metrics and Monitoring
 
-
+[Arkouda-Prometheus-Exporter-and-Grafana-Integration](https://github.com/hokiegeek2/arkouda/wiki/Arkouda-Prometheus-Exporter-and-Grafana-Integration) describes metrics generation and reporting in Arkouda. A variety of metrics can be generated and exported to [Prometheus](https://prometheus.io/). The resulting Prometheus metrics can be viewed in [Grafana](https://grafana.com/oss/grafana/)
