@@ -8,5 +8,7 @@ The hokiegeek2 Arkouda wiki contains descriptions of containerized Arkouda, Arko
 
 ## Integration of Arkouda-on-Slurm with Kubernetes
 
-Many data science workflows encompass extract, transform, load (ETL), exploratory data analysis (EDA) steps followed by ML and/or DL follow-on tasks. Arkouda at 50TB+ scale is traditionally run in an HPC environment with the [Slurm](https://slurm.schedmd.com/documentation.html) scheduler. Since ML and DL workflows are increasingly being deployed on Kubernetes in frameworks such as [Kubeflow](https://www.kubeflow.org/), integration of Arkouda-on-Slurm with Kubernetes is key capability that fosters integration of Arkouda into a variety of workflows deployed on Kubernetes
+Many data science workflows encompass extract, transform, load (ETL), exploratory data analysis (EDA) steps followed by ML and/or DL follow-on tasks. Arkouda at 50TB+ scale is traditionally run in an HPC environment with the [Slurm](https://slurm.schedmd.com/documentation.html) scheduler. Since ML and DL workflows are increasingly being deployed on Kubernetes in frameworks such as [Kubeflow](https://www.kubeflow.org/), integration of Arkouda-on-Slurm with Kubernetes is key capability that fosters integration of Arkouda into a variety of workflows deployed on Kubernetes.
+
+[Slurm-Bare-Metal-Arkouda-Kubernetes-Integration](https://github.com/hokiegeek2/arkouda/wiki/Slurm-Bare-Metal-Arkouda-Kubernetes-Integration) describes the integration of Arkouda-on-Slurm as well as Arkouda-on-bare-metal with Kubernetes via registration/deregistration of Arkouda with Kubernetes.
 
