@@ -7,6 +7,8 @@ The Kubernetes deployment of Arkouda involves the following:
 3. Helm install the arkouda-locale to deploy the locale containers
 4. Helm install arkouda-server Helm to deploy the arkouda_server
 
+Note: since Arkouda is deployed on Kubernetes and therefore packaged within Docker, containerized Arkouda can also be deployed as Docker containers via the docker run command.
+
 ## System Requirements
 
 A system with at least 4 CPU cores and 16GB of RAM is required to build the docker images.
@@ -50,9 +52,9 @@ mv dist/arkouda-2021.8.20+149.gc064829.dirty.tar.gz arkouda.tar.gz
 
 ### Single Locale Arkouda on Kubernetes
 
-#### Arkouda Server Docker Image
+#### arkouda-server Docker Image
 
-For single locale Arkouda instance operating within one Docker container, the Arkouda server image is built off of [chapel/chapel-gasnet-smp](https://hub.docker.com/r/chapel/chapel-gasnet-smp). The build command is as follows:
+For a single-locale Arkouda instance operating within one Docker container, the Arkouda server image is built off of [chapel/chapel-gasnet-smp](https://hub.docker.com/r/chapel/chapel-gasnet-smp). The build command is as follows:
 
 ```
 export ARKOUDA_DIST_FOLDER=<result of tar -tf arkouda.tar.gz>
@@ -141,6 +143,8 @@ docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base \
 docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER \
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
+
+The udp-arkouda-server images are available [here](https://hub.docker.com/repository/docker/hokiegeek2/udp-arkouda-server)
 
 ## Kubernetes Deployments
 
