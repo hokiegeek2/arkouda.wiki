@@ -68,6 +68,8 @@ export VERSION=<desired version number>
 docker run -it --rm -p 5555:5555 hokiegeek2/arkouda-server:$VERSION
 ```
 
+Single-locale arkouda-server images are available [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-server)
+
 #### Arkouda Client Docker Image
 
 The arkouda-client docker contains solely the Arkouda Python client installed via pip and presents an ipython notebook on startup. The arkouda-client Docker images is built as follows:
@@ -93,6 +95,8 @@ In [1]: import arkouda as ak
 In [2]: ak.connect()
 connected to arkouda server tcp://*:5555
 ```
+
+arkouda-client docker images are available [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-client)
 
 ### Full Stack Docker 
 
@@ -120,6 +124,8 @@ In [1]: import arkouda as ak
 In [2]: ak.connect()
 connected to arkouda server tcp://*:5555
 ```
+
+The full-stack docker images are available [here](https://hub.docker.com/repository/docker/hokiegeek2/arkouda-full-stack)
 
 ### Distributed, Multilocale Arkouda on Kubernetes
 
