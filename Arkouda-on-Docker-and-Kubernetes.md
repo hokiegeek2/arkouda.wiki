@@ -1,4 +1,6 @@
-# Arkouda-on-Kubernetes Deployment Summary
+# Arkouda on Docker-Kubernetes Summary
+
+## Arkouda on Kubernetes
 
 The Kubernetes deployment of Arkouda involves the following:
 
@@ -7,7 +9,13 @@ The Kubernetes deployment of Arkouda involves the following:
 3. Helm install the arkouda-locale to deploy the locale containers
 4. Helm install arkouda-server Helm to deploy the arkouda_server
 
-Note: since Arkouda is deployed on Kubernetes and therefore packaged within Docker, containerized Arkouda can also be deployed as Docker containers via the docker run command.
+## Arkouda on Docker
+
+Since Arkouda is deployed on Kubernetes and therefore packaged within Docker images, dockerized Arkouda can also be deployed as Docker containers via the docker run command.
+
+## Containerized Arkouda Codebase
+
+The [k8s-enterprise](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise) branch of my [fork](https://github.com/hokiegeek2/arkouda) contains all files associated with dockerized Arkouda that can be run directly as Docker containers or deployed on Kubernetes
 
 ## System Requirements
 
