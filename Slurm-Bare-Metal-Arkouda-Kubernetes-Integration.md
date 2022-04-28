@@ -178,6 +178,30 @@ export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
 As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
 
+### Bare-Metal Arkouda Deployment Script
+
+```
+#!/bin/bash
+
+export GASNET_MASTERIP='ace'
+export SSH_SERVERS='ace'
+export NAMESPACE=arkouda
+export ENDPOINT_NAME=arkouda-external # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
+export ENDPOINT_PORT=5555
+export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
+export EXTERNAL_SERVICE_PORT=5555
+export EXTERNAL_SERVICE_TARGET_PORT=5555
+export METRICS_SERVICE_NAME=arkouda-external-metrics
+export METRICS_SERVICE_PORT=5556
+export METRICS_SERVICE_TARGET_PORT=5556
+
+export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
+export KEY_FILE=/opt/arkouda.key #on slurm hosts
+export CERT_FILE=/opt/arkouda.crt #on slurm hosts
+
+./arkouda_server -nl 1 --arkouda_server.externalSystem=SystemType.KUBERNETES --ExternalSystem.serviceType=ServiceType.EXTERNAL --logLevel=LogLevel.DEBUG --collectMetrics=true
+```
+
 ## Troubleshooting External System Registration Error Codes
 
 There are distinctive error codes returned by the Curl commands executed in the ExternalSystem module. 
