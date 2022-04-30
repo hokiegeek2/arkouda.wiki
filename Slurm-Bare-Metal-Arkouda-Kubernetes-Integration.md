@@ -151,9 +151,8 @@ An example slurm batch file with the required env variable is shown below.
 #
 #SBATCH --job-name=arkouda-3-node
 #SBATCH --output=/tmp/arkouda.out
-#SBATCH --mem=4096
+#SBATCH --mem=1024
 #SBATCH --ntasks=3
-#SBATCH --uid=1000
 #SBATCH --nodes=3
  
 export CHPL_COMM_SUBSTRATE=udp
@@ -165,7 +164,7 @@ export NAMESPACE=arkouda
 export ENDPOINT_NAME=arkouda # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
 export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
-export EXTERNAL_SERVICE_NAME=arkouda # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
+export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
 export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
