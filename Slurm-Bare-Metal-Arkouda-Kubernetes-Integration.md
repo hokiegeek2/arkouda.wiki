@@ -167,12 +167,16 @@ export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
 export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
+export METRICS_SERVICE_NAME=arkouda-external-metrics
+export METRICS_SERVICE_PORT=5556
+export METRICS_SERVICE_TARGET_PORT=5556
 export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
 export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
 export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
 
 /opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES \
-                                  --ExternalSystem.serviceType=ServiceType.EXTERNAL
+                                  --ExternalSystem.serviceType=ServiceType.EXTERNAL --collectMetrics=true \
+                                  --logLevel=LogLevel.DEBUG
 ```
 
 As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
