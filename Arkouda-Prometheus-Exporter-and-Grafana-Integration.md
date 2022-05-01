@@ -174,7 +174,31 @@ prometheus-server-b6ddb8f5c-wtmh8                           2/2     Running   0 
 ```
 ### Arkouda Prometheus Exporter Deployment
 
-The enclosing monitoring.py file has a main method which is the entrypoint into the Arkouda Prometheus exporter, which can be deployed bare metal or on Kubernetes.
+The arkouda/monitoring.py file has a main method which is the entrypoint into the Arkouda Prometheus exporter, which can be deployed bare metal or on Kubernetes. 
+
+#### Bare Metal
+
+To run on bare metal, run the following shell script:
+
+```
+#!/bin/bash
+  
+export METRICS_SERVICE_NAME=<kubernetes external service name or arkouda server hostname>
+export METRICS_SERVICE_PORT=5556
+export POLLING_INTERVAL_SECONDS=5
+export EXPORT_PORT=5080
+export ARKOUDA_SERVER_NAME=arkouda-ventura-metrics-exporter
+
+python3 arkouda/monitoring.py
+```
+
+#### Kubernetes
+
+COMING SOON
+
+#### Co-Deployed with Arkouda-on-Kubernetes
+
+COMING SOON
 
 ### Arkouda Deployment
 
