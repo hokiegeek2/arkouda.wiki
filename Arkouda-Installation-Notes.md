@@ -35,8 +35,18 @@ make chpldoc
 
 ### Installing Arkouda
 
-The minimum cmake version is 3.11.0, which is not supported in older RHEL versions such as CentOS 7; in these cases, cmake must be downloaded and linked as follows:
+The minimum cmake version is 3.11.0, which is not supported in older RHEL versions such as CentOS 7; in these cases, cmake must be downloaded, installed, and linked as follows:
 
 ```
+export CMAKE_VERSION=3.11.0
 
+# Download cmake
+wget https://github.com/Kitware/CMake/releases/download/v$CMAKE_VERSION/cmake-$CMAKE_VERSION-Linux-x86_64.sh
+
+# Install cmake
+sh /opt/cmake-$CMAKE_VERSION-Linux-x86_64.sh --skip-license --include-subdir
+
+# Link cmake version
+
+export PATH=./cmake-$CMAKE_VERSION-Linux-x86_64/bin:$PATH
 ```
