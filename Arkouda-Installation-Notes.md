@@ -2,7 +2,7 @@
 
 ## RHEL Linux Installation
 
-The Ubuntu and RHEL Chapel installations are different for installing Chapel dependencies, particularly regarding older RHEL distro versions such as CentOS 7. Specifically, the gcc compiler on RHEL distros such as CentOS 7 do not support building Chapel. Consequently, a new version of the gcc compiler must be installed via the [devtoolset-9-gcc-c++](devtoolset-9-gcc-c++-9.1.1-2.6.el7.x86_64.rpm) package. In addition, the CentOS [Software Collections](https://wiki.centos.org/AdditionalResources/Repositories/SCL) packager must be installed to enable the newer version of gcc to be leveraged for building Chapel.
+The Ubuntu and RHEL Chapel installations are different for installing Chapel dependencies, particularly regarding older RHEL distro versions such as CentOS 7. Specifically, the gcc compiler on RHEL distros such as CentOS 7 do not support building Chapel. Consequently, a new version of the gcc compiler must be installed via the [devtoolset-9-gcc-c++](https://centos.pkgs.org/7/centos-sclo-rh-x86_64/devtoolset-9-gcc-c++-9.1.1-2.6.el7.x86_64.rpm.html) package. In addition, the CentOS [Software Collections](https://wiki.centos.org/AdditionalResources/Repositories/SCL) packager must be installed to enable the newer version of gcc to be leveraged for building Chapel.
 
 ### Installing Chapel Dependencies
 The yum install instructions for installing all Chapel dependencies on RHEL distributions such as CentOS are as follows:
