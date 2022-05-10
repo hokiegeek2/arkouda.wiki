@@ -32,3 +32,11 @@ For all RHEL distros, the Chapel build sequence is as follows:
 make
 make chpldoc
 ```
+
+### Installing Arkouda
+
+The minimum cmake version is 3.11.0, which is not supported in older RHEL versions such as CentOS 7; in these cases, cmake must be downloaded and linked as follows:
+
+```
+
+```
