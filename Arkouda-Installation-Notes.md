@@ -49,4 +49,9 @@ sh /opt/cmake-$CMAKE_VERSION-Linux-x86_64.sh --skip-license --include-subdir
 # Link cmake version
 
 export PATH=./cmake-$CMAKE_VERSION-Linux-x86_64/bin:$PATH
+
+cd $ARKOUDA_HOME
+
+make install-deps
+make
 ```
