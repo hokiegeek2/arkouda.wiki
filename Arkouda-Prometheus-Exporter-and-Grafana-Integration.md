@@ -151,6 +151,9 @@ Within the static_config section, add an entry for the ArkoudaMetrics app:
         static_configs:
           - targets:
             - $ARKOUDA_METRICS_HOST:$ARKOUDA_METRICS_PORT
+            labels:
+              arkouda_instance: integration-test
+              launch_method: Kubernetes
 ```
 
 ### Prometheus Helm Install
