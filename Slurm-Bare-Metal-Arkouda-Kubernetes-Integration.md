@@ -156,14 +156,14 @@ An example slurm batch file with the required env variable is shown below.
 #SBATCH --nodes=3
  
 export CHPL_COMM_SUBSTRATE=udp
-export GASNET_MASTERIP=''
-export SSH_SERVERS=''
+export GASNET_MASTERIP='ace'
+export SSH_SERVERS='ace finkel einhorn'
 export GASNET_SPAWNFN=S
 
 export NAMESPACE=arkouda
 export ENDPOINT_NAME=arkouda # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
-export K8S_HOST=https://localhost:6443 #result from kubectl cluster-info command
+export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
 export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
@@ -187,7 +187,7 @@ As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubern
 #!/bin/bash
 
 export GASNET_MASTERIP='ace'
-export SSH_SERVERS='ace'
+export SSH_SERVERS='ace finkel einhorn'
 export NAMESPACE=arkouda
 export ENDPOINT_NAME=arkouda-external # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
@@ -202,7 +202,9 @@ export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
 export KEY_FILE=/opt/arkouda.key #on slurm hosts
 export CERT_FILE=/opt/arkouda.crt #on slurm hosts
 
-./arkouda_server -nl 1 --arkouda_server.externalSystem=SystemType.KUBERNETES --ExternalSystem.serviceType=ServiceType.EXTERNAL --logLevel=LogLevel.DEBUG --collectMetrics=true
+./arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES \
+                 --ExternalSystem.serviceType=ServiceType.EXTERNAL \
+                 --logLevel=LogLevel.DEBUG --collectMetrics=true --memTrack=true
 ```
 
 ## Troubleshooting External System Registration Error Codes
