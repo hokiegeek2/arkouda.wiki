@@ -161,7 +161,7 @@ export SSH_SERVERS='ace finkel einhorn'
 export GASNET_SPAWNFN=S
 
 export NAMESPACE=arkouda
-export ENDPOINT_NAME=arkouda # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
+export ENDPOINT_NAME=arkouda-external # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
 export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
 export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
