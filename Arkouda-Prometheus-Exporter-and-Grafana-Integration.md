@@ -197,11 +197,11 @@ python3 arkouda/monitoring.py
 
 #### Kubernetes
 
-The [arkouda-metrics-exporter-chart](arkouda-metrics-exporter-chart) Helm chart encapsulates the configuration and logic required to deploy the prometheus-arkouda-exporter on k8s. The arkouda-metrics-exporter-chart is most often used to scrape metrics from Arkouda instances deployed on Slurm, bare-metal w/ udp, and other non-Kubernetes schedulers.
+The [arkouda-metrics-exporter-chart](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/arkouda-metrics-exporter-chart) Helm chart encapsulates the configuration and logic required to deploy the prometheus-arkouda-exporter on k8s. The arkouda-metrics-exporter-chart is most often used to scrape metrics from Arkouda instances deployed on Slurm, bare-metal w/ udp, and other non-Kubernetes schedulers.
 
 #### Co-Deployed with Arkouda-on-Kubernetes
 
-The multilocale-dynamic-arkouda-server-chart [values.yaml](arkouda/multilocale-dynamic-arkouda-server-chart/values.yaml) contains a configuration section for the prometheus-arkouda-exporter. Also included is the [dynamic-scrape-target](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-server-chart/charts/dynamic-scrape-target) subchart used to add/remove Arkouda Prometheus scrape targets upon Helm install/delete of Arkouda, respectively.
+The multilocale-dynamic-arkouda-server-chart [values.yaml](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-server-chart/values.yaml) contains a configuration section for the prometheus-arkouda-exporter. Also included is the [dynamic-scrape-target](https://github.com/hokiegeek2/arkouda/tree/k8s-enterprise/multilocale-dynamic-arkouda-server-chart/charts/dynamic-scrape-target) subchart used to add/remove Arkouda Prometheus scrape targets upon Helm install/delete of Arkouda, respectively.
 
 ### Arkouda Deployment
 
