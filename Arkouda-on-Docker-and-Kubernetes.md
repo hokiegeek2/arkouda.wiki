@@ -37,23 +37,16 @@ To ensure the Arkouda version is correct, the Docker build process utilizes a ta
 ```
 python3 -m build
 ```
-With the tar.gz file built, execute the following command to determine the name of the folder within the tar file containing the Arkouda application distribution:
+With the tar.gz file built, set the ARKOUDA_DIST_FOLDER env variable:
 
 ```
-tar --exclude="*/*" -tf dist/arkouda*.gz
-arkouda-2021.8.20+151.g9a55747/
-```
-
-With the name of the Arkouda distribution folder in hand, set the ARKOUDA_DIST_FOLDER env variable:
-
-```
-export ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+151.g9a55747
+export ARKOUDA_DIST_FOLDER=$(tar --exclude="*/*" -tf dist/arkouda*.gz)
 ```
 
 Finally, move the .tar.gz file to the Arkouda project root folder as follows (tar.gz filename will likely be different):
 
 ```
-mv dist/arkouda-2021.8.20+149.gc064829.dirty.tar.gz arkouda.tar.gz
+mv dist/*.tar.gz arkouda.tar.gz
 ```
 
 ## Building and Running the Arkouda Docker Images
