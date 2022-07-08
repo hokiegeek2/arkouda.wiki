@@ -135,12 +135,9 @@ The full-stack docker images are available [here](https://hub.docker.com/reposit
 For multilocale Arkouda distributed across 1..n hosts, there are two Arkouda Docker images: udp-arkouda-server-base and the udp-arkouda-server. The udp-arkouda-server-base image contains the desired Chapel version and corresponding dependencies while the udp-arkouda-server image adds the Arkouda build suitable for deployment on Kubernetes.
 
 ```
-export VERSION=0.2.0
-export CHPL_VERSION=1.25.0
+export VERSION=0.4.5
 export ARKOUDA_DIST_FOLDER=arkouda-2021.8.20+149.gc064829.dirty
 
-docker build --build-arg CHPL_VERSION=$CHPL_VERSION -f udp-arkouda-server-base \
-                  -t hokiegeek2/udp-arkouda-server-base:$VERSION .
 docker build --build-arg ARKOUDA_DIST_FOLDER=$ARKOUDA_DIST_FOLDER \
                   -f udp-dynamic-arkouda-server -t hokiegeek2/udp-arkouda-server:$VERSION .
 ```
