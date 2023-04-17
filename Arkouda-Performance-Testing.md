@@ -1,10 +1,10 @@
-`
+```
 ints = ak.randint(low=0, high=10000, size=2000000)
 ints_two = ak.randint(low=0, high=10000, size=2000000)
 %time ak.argsort(ints)
 %time ak.GroupBy(ints)
 %time ak.coargsort([ints,ints_two])
-`
+```
 
 # Arkouda on Kubernetes
 
