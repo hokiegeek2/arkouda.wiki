@@ -151,7 +151,7 @@ An example slurm batch file with the required env variable is shown below.
 #
 #SBATCH --job-name=arkouda-3-node
 #SBATCH --output=/tmp/arkouda.out
-#SBATCH --mem=1024
+#SBATCH --mem=4096
 #SBATCH --ntasks=3
 #SBATCH --nodes=3
  
@@ -161,22 +161,22 @@ export SSH_SERVERS='ace finkel einhorn'
 export GASNET_SPAWNFN=S
 
 export NAMESPACE=arkouda
-export ENDPOINT_NAME=arkouda-external # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
+export ENDPOINT_NAME=arkouda-on-slurm # ENDPOINT_NAME must match EXTERNAL_SERVICE_NAME
 export ENDPOINT_PORT=5555
 export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
-export EXTERNAL_SERVICE_NAME=arkouda-external # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
+export EXTERNAL_SERVICE_NAME=arkouda-on-slurm # EXTERNAL_SERVICE_NAME must match ENDPOINT_NAME
 export EXTERNAL_SERVICE_PORT=5555
 export EXTERNAL_SERVICE_TARGET_PORT=5555
-export METRICS_SERVICE_NAME=arkouda-external-metrics
+export METRICS_SERVICE_NAME=arkouda-on-slurm-metrics
 export METRICS_SERVICE_PORT=5556
 export METRICS_SERVICE_TARGET_PORT=5556
-export KEY_FILE=/opt/arkouda/tls.key #on slurm hosts
-export CERT_FILE=/opt/arkouda/tls.crt #on slurm hosts
-export CACERT_FILE=/etc/kubernetes/ssl/kube-ca.pem #on slurm hosts
+export KEY_FILE=/opt/arkouda.key #on slurm hosts
+export CERT_FILE=/opt/arkouda.crt #on slurm hosts
+export CHPL_RT_NUM_THREADS_PER_LOCALE=4
 
-/opt/arkouda/arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES \
-                                  --ExternalSystem.serviceType=ServiceType.EXTERNAL --collectMetrics=true \
-                                  --logLevel=LogLevel.DEBUG
+/opt/arkouda-2023.03.01/arkouda_server -nl 3 --ExternalIntegration.systemType=SystemType.KUBERNETES \
+                   --ServerDaemon.daemonTypes=ServerDaemonType.INTEGRATION,ServerDaemonType.METRICS \
+                   --memTrack=true --memMax=4000000000 --logLevel=LogLevel.DEBUG
 ```
 
 As detailed above, SystemType.KUBERNETES directs Arkouda to register with Kubernetes, which is done within the [arkouda_server](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/arkouda_server.chpl#L220) main loop, which delegates to the ExternalService [registerAsInternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L325). Also detailed above, the ServiceType.EXTERNAL directs Arkouda to register as an external service with Kubernetes, which is done within the ExternalService [registerAsExternalService](https://github.com/hokiegeek2/arkouda/blob/f9bd74408cab6e4181150b289852f2f5aefe49c4/src/ExternalSystem.chpl#L364)
@@ -201,10 +201,11 @@ export METRICS_SERVICE_TARGET_PORT=5556
 export K8S_HOST=https://ace:6443 #result from kubectl cluster-info command
 export KEY_FILE=/opt/arkouda.key #on slurm hosts
 export CERT_FILE=/opt/arkouda.crt #on slurm hosts
+export CHPL_RT_NUM_THREADS_PER_LOCALE=4
 
-./arkouda_server -nl 3 --arkouda_server.externalSystem=SystemType.KUBERNETES \
-                 --ExternalSystem.serviceType=ServiceType.EXTERNAL \
-                 --logLevel=LogLevel.DEBUG --collectMetrics=true --memTrack=true
+/opt/arkouda-2023.03.01/arkouda_server -nl 3 --ExternalIntegration.systemType=SystemType.KUBERNETES \
+                   --ServerDaemon.daemonTypes=ServerDaemonType.INTEGRATION,ServerDaemonType.METRICS \
+                   --memTrack=true --memMax=4000000000 --logLevel=LogLevel.DEBUG
 ```
 
 ## Troubleshooting External System Registration Error Codes
